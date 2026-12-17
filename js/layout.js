@@ -66,6 +66,12 @@
 
   const wa = `<a class="wa-float js-wa-float" aria-label="WhatsApp">${WA_SVG}</a>`;
 
-  document.body.insertAdjacentHTML('afterbegin', header);
+  const bgFlow = `<div class="bg-flow" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>`;
+
+  document.body.insertAdjacentHTML('afterbegin', bgFlow + header);
   document.body.insertAdjacentHTML('beforeend', footer + wa);
 })();

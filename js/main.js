@@ -459,6 +459,30 @@ function bindControls() {
       openWhatsApp(LANG === 'ar' ? 'مرحبا GALLHOM، عندي استفسار 😊' : 'Hello GALLHOM, I have a question 😊'));
   });
 
+  // 3D tilt on the brand mark (desktop + motion allowed only)
+  const mark = $('.brand-mark');
+  const hero = $('.hero');
+  const fine = matchMedia('(pointer: fine)').matches;
+  const noReduce = matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  if (mark && hero && fine && noReduce) {
+    let raf = 0, tx = 0, ty = 0;
+    const apply = () => {
+      raf = 0;
+      mark.style.transform = `rotateX(${-ty}deg) rotateY(${tx}deg)`;
+    };
+    hero.addEventListener('mousemove', (e) => {
+      const r = hero.getBoundingClientRect();
+      tx = ((e.clientX - r.left) / r.width - 0.5) * 14;   // ±7deg Y
+      ty = ((e.clientY - r.top) / r.height - 0.5) * 10;    // ±5deg X
+      if (!raf) raf = requestAnimationFrame(apply);
+    });
+    hero.addEventListener('mouseleave', () => {
+      mark.style.transition = 'transform 0.6s ease';
+      mark.style.transform = 'rotateX(0) rotateY(0)';
+      setTimeout(() => (mark.style.transition = 'transform 0.15s ease-out'), 600);
+    });
+  }
+
   // FAQ accordion (delegated — items render after this)
   document.addEventListener('click', (e) => {
     const q = e.target.closest('.faq-q');
@@ -471,6 +495,8 @@ function bindControls() {
   applyI18n();
   renderNavActive();
   bindControls();
+  document.addEventListener('visibilitychange', () =>
+    document.body.classList.toggle('paused', document.hidden));
   const page = document.body.dataset.page;
   ({
     home: renderIndex,

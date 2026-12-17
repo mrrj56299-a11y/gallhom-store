@@ -166,6 +166,7 @@ button { font-family: inherit; }
 .hero {
   padding: 120px 0 90px;
   position: relative;
+  perspective: 1000px;
 }
 .hero .kicker {
   color: var(--accent);
@@ -195,12 +196,94 @@ button { font-family: inherit; }
   font-weight: 800;
   letter-spacing: 0.22em;
   background: linear-gradient(135deg, #6ee7b7 10%, var(--accent) 45%, var(--accent-deep) 90%);
+  background-size: 200% 200%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   line-height: 1;
   margin-bottom: 26px;
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  animation: mark-shine 6s ease-in-out infinite;
+  will-change: transform;
 }
+@keyframes mark-shine {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.brand-mark .mark-sub {
+  font-family: var(--font-body);
+  font-size: 0.16em;
+  letter-spacing: 0.9em;
+  color: var(--muted);
+  display: block;
+  margin-top: 14px;
+}
+
+/* ---------- Flowing background blobs (light, GPU-friendly) ---------- */
+.bg-flow {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.5;
+  will-change: transform;
+}
+.blob-1 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle at 30% 30%, rgba(52, 211, 153, 0.35), transparent 70%);
+  top: -8%;
+  inset-inline-start: -6%;
+  animation: blob-drift-1 26s ease-in-out infinite;
+}
+.blob-2 {
+  width: 380px; height: 380px;
+  background: radial-gradient(circle at 60% 40%, rgba(15, 157, 116, 0.28), transparent 70%);
+  top: 38%;
+  inset-inline-end: -8%;
+  animation: blob-drift-2 32s ease-in-out infinite;
+}
+.blob-3 {
+  width: 460px; height: 460px;
+  background: radial-gradient(circle at 50% 50%, rgba(110, 231, 183, 0.16), transparent 70%);
+  bottom: -12%;
+  inset-inline-start: 28%;
+  animation: blob-drift-3 40s ease-in-out infinite;
+}
+@keyframes blob-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(6vw, 8vh) scale(1.12); }
+  66%       { transform: translate(2vw, -6vh) scale(0.94); }
+}
+@keyframes blob-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(-8vw, 6vh) scale(1.15); }
+}
+@keyframes blob-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  40%       { transform: translate(5vw, -7vh) scale(0.9); }
+  75%       { transform: translate(-4vw, 4vh) scale(1.08); }
+}
+
+/* Respect users who reduce motion — and pause when tab is hidden (JS) */
+@media (prefers-reduced-motion: reduce) {
+  .blob, .hero .brand-mark { animation: none; }
+  .hero .brand-mark { transition: none; }
+}
+
+/* Mobile: lighter blur to keep battery + performance smooth */
+@media (max-width: 768px) {
+  .blob { filter: blur(60px); opacity: 0.35; }
+}
+
+/* Pause blobs when the tab is hidden (JS toggles .paused on body) */
+body.paused .blob { animation-play-state: paused; }
 
 /* ---------- Buttons ---------- */
 .btn {
