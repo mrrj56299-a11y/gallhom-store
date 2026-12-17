@@ -1,0 +1,74 @@
+[
+  {
+    "id": "gallery-lamp",
+    "name_ar": "لمبة جاليريه الجدارية",
+    "name_en": "Gallerie Wall Lamp",
+    "category_ar": "إضاءة",
+    "category_en": "Lighting",
+    "desc_ar": "لمبة جدارية بلمسة زمردية ناعمة، قاعدة معدنية مصقولة وإضاءة دافئة مثالية للغرف والحمامات.",
+    "desc_en": "A soft emerald-toned wall lamp with a polished metal base and warm light — perfect for living rooms and hallways.",
+    "price": 850,
+    "featured": true,
+    "image": ""
+  },
+  {
+    "id": "emerald-mirror",
+    "name_ar": "مرآة إيميرالد المستديرة",
+    "name_en": "Emerald Round Mirror",
+    "category_ar": "ديكور",
+    "category_en": "Decor",
+    "desc_ar": "مرآة دائرية بإطار معدني زمردي، تضيف عمقًا وفخامة لأي ركن في البيت أو المكتب.",
+    "desc_en": "A round mirror in an emerald metal frame that adds depth and elegance to any corner of your home or office.",
+    "price": 1450,
+    "featured": true,
+    "image": ""
+  },
+  {
+    "id": "velvet-pouf",
+    "name_ar": "بوف مخمل إيميرالد",
+    "name_en": "Emerald Velvet Pouf",
+    "category_ar": "أثاث",
+    "category_en": "Furniture",
+    "desc_ar": "بوف جلد/مخمل بقطعة زمرديّة داكنة، مناسب كجلوس إضافي أو طاولة جانبية أنيقة.",
+    "desc_en": "A rich dark-emerald velvet pouf — works as extra seating or a stylish side table.",
+    "price": 1200,
+    "featured": true,
+    "image": ""
+  },
+  {
+    "id": "brass-vase-set",
+    "name_ar": "طقم أواني نحاس",
+    "name_en": "Brass Vase Set",
+    "category_ar": "ديكور",
+    "category_en": "Decor",
+    "desc_ar": "طقم ثلاث أواني نحاسية بأحجام متدرجة، لمسة نهائية مطفية تناسب كل التشكيلات.",
+    "desc_en": "A set of three graduated brass vases with a matte finish that suits every arrangement.",
+    "price": 950,
+    "featured": false,
+    "image": ""
+  },
+  {
+    "id": "linen-tablecloth",
+    "name_ar": "منشفة كتان إيميرالد",
+    "name_en": "Emerald Linen Tablecloth",
+    "category_ar": "منزل",
+    "category_en": "Home",
+    "desc_ar": "قماش كتان طبيعي بلون الزمرد العميق، مريح وسهل العناية، مثالية لمائدة الأكل.",
+    "desc_en": "Natural linen in a deep emerald green, comfortable and easy to care for — made for the dining table.",
+    "price": 420,
+    "featured": false,
+    "image": ""
+  },
+  {
+    "id": "sculptural-clock",
+    "name_ar": "ساعة حائط نحتية",
+    "name_en": "Sculptural Wall Clock",
+    "category_ar": "ديكور",
+    "category_en": "Decor",
+    "desc_ar": "ساعة حائط بتصميم نحتي هندسي، إطار نحاسي وعقارب دقيقة — قطعة تزدان بها الجدران.",
+    "desc_en": "A sculptural, geometric wall clock with a brass frame and precise hands — a statement piece for any wall.",
+    "price": 780,
+    "featured": true,
+    "image": ""
+  }
+]

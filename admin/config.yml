@@ -1,0 +1,67 @@
+backend:
+  name: git-gateway
+  branch: main
+
+# Allow editing the JSON content files through the admin UI
+local_backend: git-gateway
+
+media_folder: "img/uploads"
+public_folder: "img"
+
+collections:
+  # --- Settings (whatsapp number, email, socials, currency rates) ---
+  - name: "site"
+    label: "Site Settings"
+    label_singular: "Site"
+    files:
+      - name: "site"
+        label: "Site"
+        file: "content/site.json"
+        fields:
+          - { label: "Name (AR)", name: "name_ar", type: "string" }
+          - { label: "Name (EN)", name: "name_en", type: "string" }
+          - { label: "Tagline (AR)", name: "tagline_ar", type: "string" }
+          - { label: "Tagline (EN)", name: "tagline_en", type: "string" }
+          - { label: "WhatsApp Number (international, digits only)", name: "whatsapp", type: "string", hint: "e.g. 201012345678" }
+          - { label: "Email", name: "email", type: "string" }
+          - { label: "Instagram URL", name: "socials.instagram", type: "string" }
+          - { label: "Facebook URL", name: "socials.facebook", type: "string" }
+
+  # --- Products ---
+  - name: "products"
+    label: "Products"
+    label_singular: "Product"
+    files:
+      - name: "products"
+        label: "Products"
+        file: "content/products.json"
+        fields:
+          - { label: "ID (unique, lowercase)", name: "id", type: "string", required: true, widget: "identifier" }
+          - { label: "Name (AR)", name: "name_ar", type: "string" }
+          - { label: "Name (EN)", name: "name_en", type: "string" }
+          - { label: "Category (AR)", name: "category_ar", type: "string" }
+          - { label: "Category (EN)", name: "category_en", type: "string" }
+          - { label: "Description (AR)", name: "desc_ar", type: "text", required: true }
+          - { label: "Description (EN)", name: "desc_en", type: "text", required: true }
+          - { label: "Price (EGP)", name: "price", type: "number", required: true }
+          - { label: "Featured on home?", name: "featured", type: "boolean", default: false }
+          - { label: "Image URL", name: "image", type: "string", required: false }
+
+  # --- Blog posts ---
+  - name: "posts"
+    label: "Blog Posts"
+    label_singular: "Post"
+    files:
+      - name: "posts"
+        label: "Posts"
+        file: "content/posts.json"
+        fields:
+          - { label: "ID (unique)", name: "id", type: "string", required: true, widget: "identifier" }
+          - { label: "Date", name: "date", type: "datetime", format: "YYYY-MM-DD" }
+          - { label: "Title (AR)", name: "title_ar", type: "string", required: true }
+          - { label: "Title (EN)", name: "title_en", type: "string", required: true }
+          - { label: "Excerpt (AR)", name: "excerpt_ar", type: "text" }
+          - { label: "Excerpt (EN)", name: "excerpt_en", type: "text" }
+          - { label: "Body (AR)", name: "body_ar", type: "text", required: true }
+          - { label: "Body (EN)", name: "body_en", type: "text", required: true }
+          - { label: "Image URL", name: "image", type: "string", required: false }

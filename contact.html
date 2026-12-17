@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تواصل معنا — GALLHOM Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="contact">
+
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-i18n="contact.title"></h1>
+      <p data-i18n="contact.sub"></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container two-col">
+
+      <!-- Inquiry form → opens WhatsApp -->
+      <div>
+        <h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:20px" data-i18n="form.msg"></h2>
+        <form id="askForm" class="form-grid">
+          <div class="field">
+            <label data-i18n="form.name"></label>
+            <input class="input" name="name" required />
+          </div>
+          <div class="field">
+            <label data-i18n="form.phone"></label>
+            <input class="input" name="phone" required inputmode="tel" />
+          </div>
+          <div class="field">
+            <label data-i18n="form.subject"></label>
+            <input class="input" name="subject" />
+          </div>
+          <div class="field">
+            <label data-i18n="form.product"></label>
+            <select class="input" name="product" id="productSelect"></select>
+          </div>
+          <div class="field full">
+            <label data-i18n="form.msg"></label>
+            <textarea class="input" name="message" required></textarea>
+          </div>
+          <div class="full">
+            <button class="btn" type="submit" data-i18n="form.send"></button>
+            <p class="form-note" id="askNote"></p>
+          </div>
+        </form>
+      </div>
+
+      <div>
+        <h2 style="font-family:var(--font-display);font-size:1.6rem;margin-bottom:20px" data-i18n="order.title"></h2>
+        <p class="muted" style="margin-bottom:18px" data-i18n="order.note"></p>
+        <form id="orderForm" class="form-grid" aria-disabled="true">
+          <div class="field">
+            <label data-i18n="order.name"></label>
+            <input class="input" name="o_name" />
+          </div>
+          <div class="field">
+            <label data-i18n="order.phone"></label>
+            <input class="input" name="o_phone" inputmode="tel" />
+          </div>
+          <div class="field">
+            <label data-i18n="order.city"></label>
+            <input class="input" name="o_city" />
+          </div>
+          <div class="field full">
+            <label data-i18n="order.address"></label>
+            <input class="input" name="o_address" />
+          </div>
+          <div class="full">
+            <button class="btn btn-ghost" type="submit" disabled data-i18n="order.disabled"></button>
+          </div>
+        </form>
+
+        <div class="info-list" style="margin-top:30px">
+          <div class="info-item">
+            <div class="i-icon">✉</div>
+            <div><b data-i18n="info.email"></b><span id="emailLabel">…</span></div>
+          </div>
+          <div class="info-item">
+            <div class="i-icon">◎</div>
+            <div><b data-i18n="info.wa"></b><span data-i18n="info.waVal"></span></div>
+          </div>
+          <div class="info-item">
+            <div class="i-icon">◷</div>
+            <div><b data-i18n="info.hours"></b><span data-i18n="info.hoursVal"></span></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script src="js/layout.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
