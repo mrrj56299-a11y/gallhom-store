@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GALLHOM Dashboard</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f0d;
+      --bg-2: #0e1513;
+      --surface: #131b18;
+      --surface-2: #182420;
+      --line: rgba(255,255,255,0.08);
+      --text: #e9f1ec;
+      --muted: #97a79f;
+      --accent: #34d399;
+      --accent-deep: #0f9d74;
+      --accent-ink: #04150e;
+      --danger: #f87171;
+      --radius: 14px;
+      --font: 'Inter', 'Amiri', sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.6; min-height: 100vh; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    input, select, textarea {
+      width: 100%; background: var(--bg-2); border: 1px solid var(--line);
+      border-radius: 10px; color: var(--text); padding: 12px 14px; font-size: 0.95rem; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(52,211,153,0.15); }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 6px; font-weight: 500; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--accent), var(--accent-deep)); color: var(--accent-ink); font-weight: 700; padding: 12px 24px; border-radius: 999px; border: none; font-size: 0.95rem; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(52,211,153,0.25); }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); box-shadow: none; }
+    .btn-danger { background: linear-gradient(135deg, var(--danger), #ef4444); color: #fff; }
+    .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
+    .card h2 { font-size: 1.2rem; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .grid-1 { grid-column: 1 / -1; }
+    .field { margin-bottom: 16px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 700px) { .row { grid-template-columns: 1fr; } }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { padding: 12px 14px; text-align: start; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    tr:hover td { background: var(--surface-2); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+    .badge-featured { background: rgba(52,211,153,0.15); color: var(--accent); border: 1px solid rgba(52,211,153,0.3); }
+    .actions { display: flex; gap: 8px; }
+    .icon-btn { background: var(--surface-2); border: 1px solid var(--line); color: var(--text); width: 36px; height: 36px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s; }
+    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .icon-btn.danger:hover { border-color: var(--danger); color: var(--danger); }
+    .login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .login-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 40px; width: 100%; max-width: 420px; }
+    .login-box h1 { font-size: 1.8rem; margin-bottom: 8px; }
+    .login-box p { color: var(--muted); margin-bottom: 28px; }
+    .alert { padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-size: 0.9rem; display: none; }
+    .alert.error { background: rgba(248,113,113,0.15); border: 1px solid rgba(248,113,113,0.3); color: var(--danger); display: block; }
+    .alert.success { background: rgba(52,211,153,0.15); border: 1px solid rgba(52,211,153,0.3); color: var(--accent); display: block; }
+    .tabs { display: flex; gap: 4px; margin-bottom: 20px; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+    .tab { padding: 10px 18px; background: none; border: none; color: var(--muted); font-size: 0.9rem; font-weight: 600; cursor: pointer; border-radius: 8px 8px 0 0; position: relative; }
+    .tab.active { color: var(--accent); background: rgba(52,211,153,0.08); }
+    .tab:hover:not(.active) { color: var(--text); }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fade-in 0.2s ease; }
+    @keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(4,8,6,0.72); backdrop-filter: blur(6px); }
+    .modal.open { display: flex; }
+    .modal-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); width: 100%; max-width: 600px; max-height: 90vh; overflow: auto; padding: 24px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .modal-header h3 { font-size: 1.2rem; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; line-height: 1; }
+    .close-btn:hover { color: var(--text); }
+    .json-area { font-family: 'Consolas', 'Monospace'; font-size: 0.8rem; min-height: 300px; }
+    .toast { position: fixed; bottom: 24px; inset-inline-end: 24px; z-index: 200; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 20px; display: flex; align-items: center; gap: 12px; transform: translateY(100px); opacity: 0; transition: all 0.3s; }
+    .toast.show { transform: none; opacity: 1; }
+    .toast.success { border-color: rgba(52,211,153,0.4); }
+    .toast.error { border-color: rgba(248,113,113,0.4); }
+    .header-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .header-bar h1 { font-size: 1.5rem; }
+    .user-info { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 0.9rem; }
+    .logout-btn { padding: 8px 16px; font-size: 0.85rem; }
+    .empty { text-align: center; color: var(--muted); padding: 40px; }
+    .switch { display: flex; align-items: center; gap: 10px; }
+    .switch input { width: auto; }
+  </style>
+</head>
+<body>
+
+<!-- Login Screen -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-box">
+    <h1>GALLHOM Dashboard</h1>
+    <p>أدخل بيانات الدخول للوصول للوحة التحكم</p>
+    <div id="loginAlert" class="alert error"></div>
+    <form id="loginForm">
+      <div class="field">
+        <label for="loginEmail">الإيميل</label>
+        <input type="email" id="loginEmail" name="email" required autocomplete="email" value="mrrj56299@gmail.com">
+      </div>
+      <div class="field">
+        <label for="loginPass">كلمة المرور</label>
+        <input type="password" id="loginPass" name="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn" style="width:100%">دخول</button>
+    </form>
+  </div>
+</div>
+
+<!-- Dashboard (hidden until login) -->
+<div id="dashboard" style="display:none">
+  <div class="container">
+    <div class="header-bar">
+      <h1>لوحة تحكم GALLHOM</h1>
+      <div class="user-info">
+        <span id="userEmail"></span>
+        <button class="btn btn-ghost btn-sm logout-btn" id="logoutBtn">خروج</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="site">إعدادات الموقع</button>
+      <button class="tab" role="tab" data-tab="products">المنتجات</button>
+      <button class="tab" role="tab" data-tab="posts">المقالات</button>
+      <button class="tab" role="tab" data-tab="import">استيراد/تصدير</button>
+    </div>
+
+    <!-- Site Settings -->
+    <div class="tab-panel active" id="panel-site" role="tabpanel">
+      <div class="card">
+        <h2>⚙️ إعدادات عامة</h2>
+        <div class="grid">
+          <div class="field">
+            <label>اسم الموقع (عربي)</label>
+            <input type="text" id="siteNameAr">
+          </div>
+          <div class="field">
+            <label>اسم الموقع (English)</label>
+            <input type="text" id="siteNameEn">
+          </div>
+          <div class="field">
+            <label>الشعار (عربي)</label>
+            <input type="text" id="siteTaglineAr">
+          </div>
+          <div class="field">
+            <label>الشعار (English)</label>
+            <input type="text" id="siteTaglineEn">
+          </div>
+          <div class="field">
+            <label>رقم واتساب (كود الدولة + الرقم، بدون + أو مسافات)</label>
+            <input type="text" id="siteWhatsApp" placeholder="201012345678">
+          </div>
+          <div class="field">
+            <label>إيميل الموقع</label>
+            <input type="email" id="siteEmail">
+          </div>
+          <div class="field">
+            <label>Instagram URL</label>
+            <input type="url" id="siteInstagram">
+          </div>
+          <div class="field">
+            <label>Facebook URL</label>
+            <input type="url" id="siteFacebook">
+          </div>
+        </div>
+        <div class="field" style="margin-top:16px">
+          <label>أسعار العملات (لكل 1 جنيه مصري)</label>
+          <div class="row">
+            <div class="field">
+              <label>SAR</label>
+              <input type="number" step="0.0001" id="rateSAR">
+            </div>
+            <div class="field">
+              <label>USD</label>
+              <input type="number" step="0.0001" id="rateUSD">
+            </div>
+          </div>
+        </div>
+        <button class="btn" id="saveSite">حفظ إعدادات الموقع</button>
+      </div>
+    </div>
+
+    <!-- Products -->
+    <div class="tab-panel" id="panel-products" role="tabpanel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
+          <h2>📦 المنتجات</h2>
+          <button class="btn" id="addProduct">إضافة منتج</button>
+        </div>
+        <div class="table-wrap">
+          <table id="productsTable">
+            <thead>
+              <tr>
+                <th>الصورة</th>
+                <th>الاسم (AR)</th>
+                <th>الاسم (EN)</th>
+                <th>التصنيف</th>
+                <th>السعر (EGP)</th>
+                <th>مميز</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="productsEmpty" class="empty" style="display:none">لا توجد منتجات — اضغط «إضافة منتج» للبدء</div>
+      </div>
+    </div>
+
+    <!-- Posts -->
+    <div class="tab-panel" id="panel-posts" role="tabpanel">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px">
+          <h2>📝 المقالات</h2>
+          <button class="btn" id="addPost">إضافة مقال</button>
+        </div>
+        <div class="table-wrap">
+          <table id="postsTable">
+            <thead>
+              <tr>
+                <th>الصورة</th>
+                <th>العنوان (AR)</th>
+                <th>العنوان (EN)</th>
+                <th>التاريخ</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div id="postsEmpty" class="empty" style="display:none">لا توجد مقالات — اضغط «إضافة مقال» للبدء</div>
+      </div>
+    </div>
+
+    <!-- Import/Export -->
+    <div class="tab-panel" id="panel-import" role="tabpanel">
+      <div class="card">
+        <h2>📤 تصدير البيانات (للرفع على GitHub)</h2>
+        <p style="color:var(--muted); margin-bottom:16px">اضغط لتحميل ملفات JSON الحالية — ارفعها لمجلد <code>content/</code> في GitHub repo</p>
+        <div class="actions" style="flex-wrap:wrap; gap:12px; margin-bottom:24px">
+          <button class="btn" id="exportSite">تحميل site.json</button>
+          <button class="btn" id="exportProducts">تحميل products.json</button>
+          <button class="btn" id="exportPosts">تحميل posts.json</button>
+          <button class="btn" id="exportAll">تحميل الكل (ZIP)</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>📥 استيراد البيانات (من ملفات JSON)</h2>
+        <p style="color:var(--muted); margin-bottom:16px">اختر ملف JSON لاستبدال البيانات الحالية في اللوحة</p>
+        <div class="row" style="margin-bottom:16px">
+          <div class="field">
+            <label>site.json</label>
+            <input type="file" accept=".json" id="importSite">
+          </div>
+          <div class="field">
+            <label>products.json</label>
+            <input type="file" accept=".json" id="importProducts">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>posts.json</label>
+            <input type="file" accept=".json" id="importPosts">
+          </div>
+        </div>
+        <button class="btn btn-ghost" id="loadFromContent">تحميل من content/ الحالي</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Product Modal -->
+<div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="productModalTitle">إضافة منتج</h3>
+      <button class="close-btn" id="closeProductModal">&times;</button>
+    </div>
+    <form id="productForm">
+      <input type="hidden" id="productId">
+      <div class="grid">
+        <div class="field">
+          <label>المعرف (ID فريد، إنجليزي صغير، مطلوب)</label>
+          <input type="text" id="pId" required pattern="^[a-z0-9-]+$">
+        </div>
+        <div class="field">
+          <label>الاسم (عربي)</label>
+          <input type="text" id="pNameAr" required>
+        </div>
+        <div class="field">
+          <label>الاسم (English)</label>
+          <input type="text" id="pNameEn" required>
+        </div>
+        <div class="field">
+          <label>التصنيف (عربي)</label>
+          <input type="text" id="pCatAr" required>
+        </div>
+        <div class="field">
+          <label>التصنيف (English)</label>
+          <input type="text" id="pCatEn" required>
+        </div>
+        <div class="field grid-1">
+          <label>الوصف (عربي)</label>
+          <textarea id="pDescAr" rows="3" required></textarea>
+        </div>
+        <div class="field grid-1">
+          <label>الوصف (English)</label>
+          <textarea id="pDescEn" rows="3" required></textarea>
+        </div>
+        <div class="field">
+          <label>السعر (جنيه مصري)</label>
+          <input type="number" id="pPrice" min="0" step="1" required>
+        </div>
+        <div class="field">
+          <label>رابط الصورة (اختياري)</label>
+          <input type="url" id="pImage">
+        </div>
+        <div class="field switch">
+          <input type="checkbox" id="pFeatured">
+          <label for="pFeatured" style="margin:0">منتج مميز (يظهر في الرئيسية)</label>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:20px">
+        <button type="button" class="btn btn-ghost" id="cancelProduct">إلغاء</button>
+        <button type="submit" class="btn">حفظ المنتج</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Post Modal -->
+<div id="postModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="postModalTitle">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="postModalTitle">إضافة مقال</h3>
+      <button class="close-btn" id="closePostModal">&times;</button>
+    </div>
+    <form id="postForm">
+      <input type="hidden" id="postId">
+      <div class="grid">
+        <div class="field">
+          <label>المعرف (ID فريد، مطلوب)</label>
+          <input type="text" id="poId" required pattern="^[a-z0-9-]+$">
+        </div>
+        <div class="field">
+          <label>التاريخ</label>
+          <input type="date" id="poDate" required>
+        </div>
+        <div class="field">
+          <label>العنوان (عربي)</label>
+          <input type="text" id="poTitleAr" required>
+        </div>
+        <div class="field">
+          <label>العنوان (English)</label>
+          <input type="text" id="poTitleEn" required>
+        </div>
+        <div class="field grid-1">
+          <label>الملخص (عربي)</label>
+          <textarea id="poExcerptAr" rows="3"></textarea>
+        </div>
+        <div class="field grid-1">
+          <label>الملخص (English)</label>
+          <textarea id="poExcerptEn" rows="3"></textarea>
+        </div>
+        <div class="field grid-1">
+          <label>المحتوى (عربي) — سطور فارغة = فقرات جديدة، ## = عنوان فرعي</label>
+          <textarea id="poBodyAr" rows="8"></textarea>
+        </div>
+        <div class="field grid-1">
+          <label>المحتوى (English)</label>
+          <textarea id="poBodyEn" rows="8"></textarea>
+        </div>
+        <div class="field">
+          <label>رابط الصورة (اختياري)</label>
+          <input type="url" id="poImage">
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; justify-content:flex-end; margin-top:20px">
+        <button type="button" class="btn btn-ghost" id="cancelPost">إلغاء</button>
+        <button type="submit" class="btn">حفظ المقال</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- JSON Modal -->
+<div id="jsonModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="jsonModalTitle">
+  <div class="modal-box" style="max-width:800px">
+    <div class="modal-header">
+      <h3 id="jsonModalTitle">JSON Data</h3>
+      <button class="close-btn" id="closeJsonModal">&times;</button>
+    </div>
+    <div class="actions" style="margin-bottom:16px; gap:12px">
+      <button class="btn btn-ghost btn-sm" id="copyJson">نسخ للكليبورد</button>
+      <button class="btn btn-sm" id="downloadJson">تحميل كملف</button>
+    </div>
+    <textarea class="json-area" id="jsonTextarea" readonly spellcheck="false"></textarea>
+  </div>
+</div>
+
+<script>
+/* ==================== SIMPLE DASHBOARD LOGIC ==================== */
+
+const STORAGE_KEY = 'gallhom_dashboard_data';
+const VALID_EMAIL = 'mrrj56299@gmail.com';
+const VALID_PASS = 'EMAN2019';
+
+// Default data structure
+const defaultData = {
+  site: {
+    name_ar: 'GALLHOM Store',
+    name_en: 'GALLHOM Store',
+    tagline_ar: 'تشكيلة منتقاة بعناية — فخامة في كل تفصيلة',
+    tagline_en: 'A curated collection — luxury in every detail',
+    whatsapp: '0000000000',
+    email: 'care@gallhom.store',
+    socials: { instagram: '', facebook: '' },
+    currencies: { base: 'EGP', rates: { EGP: 1, SAR: 0.0735, USD: 0.0065 } }
+  },
+  products: [],
+  posts: []
+};
+
+// Load data from localStorage or defaults
+function loadData() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      // Merge with defaults to ensure all keys exist
+      return {
+        site: { ...defaultData.site, ...parsed.site },
+        products: parsed.products || [],
+        posts: parsed.posts || []
+      };
+    }
+  } catch (e) { console.error('Load error:', e); }
+  return JSON.parse(JSON.stringify(defaultData));
+}
+
+function saveData(data) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+}
+
+// Toast notifications
+function showToast(message, type = 'success') {
+  const t = document.getElementById('toast');
+  t.textContent = message;
+  t.className = 'toast ' + type + ' show';
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Escape HTML
+function esc(str) { return String(str || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// ==================== AUTH ====================
+const loginScreen = document.getElementById('loginScreen');
+const dashboard = document.getElementById('dashboard');
+const loginForm = document.getElementById('loginForm');
+const loginAlert = document.getElementById('loginAlert');
+const logoutBtn = document.getElementById('logoutBtn');
+const userEmailEl = document.getElementById('userEmail');
+
+function checkAuth() {
+  const authed = sessionStorage.getItem('gallhom_auth') === 'true';
+  if (authed) {
+    loginScreen.style.display = 'none';
+    dashboard.style.display = 'block';
+    userEmailEl.textContent = VALID_EMAIL;
+    initDashboard();
+  } else {
+    loginScreen.style.display = 'flex';
+    dashboard.style.display = 'none';
+  }
+}
+
+loginForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const pass = document.getElementById('loginPass').value;
+  if (email === VALID_EMAIL && pass === VALID_PASS) {
+    sessionStorage.setItem('gallhom_auth', 'true');
+    loginAlert.style.display = 'none';
+    checkAuth();
+  } else {
+    loginAlert.textContent = 'إيميل أو كلمة مرور خاطئة';
+    loginAlert.style.display = 'block';
+  }
+});
+
+logoutBtn.addEventListener('click', () => {
+  sessionStorage.removeItem('gallhom_auth');
+  checkAuth();
+});
+
+// ==================== TABS ====================
+const tabs = document.querySelectorAll('.tab');
+const panels = document.querySelectorAll('.tab-panel');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    panels.forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+  });
+});
+
+// ==================== DATA & RENDER ====================
+let data = loadData();
+
+// Site Settings
+const siteFields = ['siteNameAr','siteNameEn','siteTaglineAr','siteTaglineEn','siteWhatsApp','siteEmail','siteInstagram','siteFacebook','rateSAR','rateUSD'];
+function renderSite() {
+  document.getElementById('siteNameAr').value = data.site.name_ar || '';
+  document.getElementById('siteNameEn').value = data.site.name_en || '';
+  document.getElementById('siteTaglineAr').value = data.site.tagline_ar || '';
+  document.getElementById('siteTaglineEn').value = data.site.tagline_en || '';
+  document.getElementById('siteWhatsApp').value = data.site.whatsapp || '';
+  document.getElementById('siteEmail').value = data.site.email || '';
+  document.getElementById('siteInstagram').value = data.site.socials?.instagram || '';
+  document.getElementById('siteFacebook').value = data.site.socials?.facebook || '';
+  document.getElementById('rateSAR').value = data.site.currencies?.rates?.SAR || 0.0735;
+  document.getElementById('rateUSD').value = data.site.currencies?.rates?.USD || 0.0065;
+}
+
+document.getElementById('saveSite').addEventListener('click', () => {
+  data.site.name_ar = document.getElementById('siteNameAr').value.trim();
+  data.site.name_en = document.getElementById('siteNameEn').value.trim();
+  data.site.tagline_ar = document.getElementById('siteTaglineAr').value.trim();
+  data.site.tagline_en = document.getElementById('siteTaglineEn').value.trim();
+  data.site.whatsapp = document.getElementById('siteWhatsApp').value.trim();
+  data.site.email = document.getElementById('siteEmail').value.trim();
+  data.site.socials = {
+    instagram: document.getElementById('siteInstagram').value.trim(),
+    facebook: document.getElementById('siteFacebook').value.trim()
+  };
+  data.site.currencies = {
+    base: 'EGP',
+    rates: {
+      EGP: 1,
+      SAR: parseFloat(document.getElementById('rateSAR').value) || 0.0735,
+      USD: parseFloat(document.getElementById('rateUSD').value) || 0.0065
+    }
+  };
+  saveData(data);
+  showToast('تم حفظ إعدادات الموقع');
+});
+
+// Products
+const productsTable = document.querySelector('#productsTable tbody');
+const productsEmpty = document.getElementById('productsEmpty');
+const productModal = document.getElementById('productModal');
+const productForm = document.getElementById('productForm');
+const addProductBtn = document.getElementById('addProduct');
+const closeProductModal = document.getElementById('closeProductModal');
+const cancelProduct = document.getElementById('cancelProduct');
+
+function renderProducts() {
+  productsTable.innerHTML = '';
+  if (data.products.length === 0) {
+    productsEmpty.style.display = 'block';
+    return;
+  }
+  productsEmpty.style.display = 'none';
+  data.products.forEach((p, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${p.image ? `<img src="${esc(p.image)}" style="width:48px;height:36px;object-fit:cover;border-radius:6px">` : '—'}</td>
+      <td>${esc(p.name_ar)}</td>
+      <td>${esc(p.name_en)}</td>
+      <td>${esc(p.category_ar)} / ${esc(p.category_en)}</td>
+      <td>${esc(p.price)} EGP</td>
+      <td>${p.featured ? '<span class="badge badge-featured">نعم</span>' : 'لا'}</td>
+      <td>
+        <div class="actions">
+          <button class="icon-btn edit-product" data-index="${i}" title="تعديل">✎</button>
+          <button class="icon-btn danger delete-product" data-index="${i}" title="حذف">🗑</button>
+        </div>
+      </td>
+    `;
+    productsTable.appendChild(tr);
+  });
+  // Bind edit/delete
+  document.querySelectorAll('.edit-product').forEach(btn => btn.addEventListener('click', e => openProductModal(parseInt(e.currentTarget.dataset.index))));
+  document.querySelectorAll('.delete-product').forEach(btn => btn.addEventListener('click', e => deleteProduct(parseInt(e.currentTarget.dataset.index))));
+}
+
+function openProductModal(index = -1) {
+  const isEdit = index >= 0;
+  document.getElementById('productModalTitle').textContent = isEdit ? 'تعديل منتج' : 'إضافة منتج';
+  productForm.reset();
+  document.getElementById('productId').value = index;
+  if (isEdit) {
+    const p = data.products[index];
+    document.getElementById('pId').value = p.id;
+    document.getElementById('pId').readOnly = true;
+    document.getElementById('pNameAr').value = p.name_ar;
+    document.getElementById('pNameEn').value = p.name_en;
+    document.getElementById('pCatAr').value = p.category_ar;
+    document.getElementById('pCatEn').value = p.category_en;
+    document.getElementById('pDescAr').value = p.desc_ar;
+    document.getElementById('pDescEn').value = p.desc_en;
+    document.getElementById('pPrice').value = p.price;
+    document.getElementById('pImage').value = p.image || '';
+    document.getElementById('pFeatured').checked = p.featured || false;
+  } else {
+    document.getElementById('pId').readOnly = false;
+  }
+  productModal.classList.add('open');
+}
+
+function closeProductModalFn() {
+  productModal.classList.remove('open');
+  productForm.reset();
+}
+
+function deleteProduct(index) {
+  if (confirm('حذف هذا المنتج؟ لا يمكن التراجع.')) {
+    data.products.splice(index, 1);
+    saveData(data);
+    renderProducts();
+    showToast('تم حذف المنتج');
+  }
+}
+
+productForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const index = parseInt(document.getElementById('productId').value);
+  const p = {
+    id: document.getElementById('pId').value.trim().toLowerCase(),
+    name_ar: document.getElementById('pNameAr').value.trim(),
+    name_en: document.getElementById('pNameEn').value.trim(),
+    category_ar: document.getElementById('pCatAr').value.trim(),
+    category_en: document.getElementById('pCatEn').value.trim(),
+    desc_ar: document.getElementById('pDescAr').value.trim(),
+    desc_en: document.getElementById('pDescEn').value.trim(),
+    price: parseFloat(document.getElementById('pPrice').value) || 0,
+    image: document.getElementById('pImage').value.trim(),
+    featured: document.getElementById('pFeatured').checked
+  };
+  if (index >= 0) {
+    data.products[index] = p;
+    showToast('تم تحديث المنتج');
+  } else {
+    if (data.products.some(x => x.id === p.id)) { showToast('المعرف مستخدم بالفعل', 'error'); return; }
+    data.products.push(p);
+    showToast('تم إضافة المنتج');
+  }
+  saveData(data);
+  renderProducts();
+  closeProductModalFn();
+});
+
+addProductBtn.addEventListener('click', () => openProductModal(-1));
+closeProductModal.addEventListener('click', closeProductModalFn);
+cancelProduct.addEventListener('click', closeProductModalFn);
+productModal.addEventListener('click', e => { if (e.target === productModal) closeProductModalFn(); });
+
+// Posts
+const postsTable = document.querySelector('#postsTable tbody');
+const postsEmpty = document.getElementById('postsEmpty');
+const postModal = document.getElementById('postModal');
+const postForm = document.getElementById('postForm');
+const addPostBtn = document.getElementById('addPost');
+const closePostModal = document.getElementById('closePostModal');
+const cancelPost = document.getElementById('cancelPost');
+
+function renderPosts() {
+  postsTable.innerHTML = '';
+  if (data.posts.length === 0) {
+    postsEmpty.style.display = 'block';
+    return;
+  }
+  postsEmpty.style.display = 'none';
+  data.posts.forEach((p, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${p.image ? `<img src="${esc(p.image)}" style="width:48px;height:36px;object-fit:cover;border-radius:6px">` : '—'}</td>
+      <td>${esc(p.title_ar)}</td>
+      <td>${esc(p.title_en)}</td>
+      <td>${esc(p.date)}</td>
+      <td>
+        <div class="actions">
+          <button class="icon-btn edit-post" data-index="${i}" title="تعديل">✎</button>
+          <button class="icon-btn danger delete-post" data-index="${i}" title="حذف">🗑</button>
+        </div>
+      </td>
+    `;
+    postsTable.appendChild(tr);
+  });
+  document.querySelectorAll('.edit-post').forEach(btn => btn.addEventListener('click', e => openPostModal(parseInt(e.currentTarget.dataset.index))));
+  document.querySelectorAll('.delete-post').forEach(btn => btn.addEventListener('click', e => deletePost(parseInt(e.currentTarget.dataset.index))));
+}
+
+function openPostModal(index = -1) {
+  const isEdit = index >= 0;
+  document.getElementById('postModalTitle').textContent = isEdit ? 'تعديل مقال' : 'إضافة مقال';
+  postForm.reset();
+  document.getElementById('postId').value = index;
+  if (isEdit) {
+    const p = data.posts[index];
+    document.getElementById('poId').value = p.id;
+    document.getElementById('poId').readOnly = true;
+    document.getElementById('poDate').value = p.date;
+    document.getElementById('poTitleAr').value = p.title_ar;
+    document.getElementById('poTitleEn').value = p.title_en;
+    document.getElementById('poExcerptAr').value = p.excerpt_ar || '';
+    document.getElementById('poExcerptEn').value = p.excerpt_en || '';
+    document.getElementById('poBodyAr').value = p.body_ar || '';
+    document.getElementById('poBodyEn').value = p.body_en || '';
+    document.getElementById('poImage').value = p.image || '';
+  } else {
+    document.getElementById('poId').readOnly = false;
+    document.getElementById('poDate').valueAsDate = new Date();
+  }
+  postModal.classList.add('open');
+}
+
+function closePostModalFn() {
+  postModal.classList.remove('open');
+  postForm.reset();
+}
+
+function deletePost(index) {
+  if (confirm('حذف هذا المقال؟ لا يمكن التراجع.')) {
+    data.posts.splice(index, 1);
+    saveData(data);
+    renderPosts();
+    showToast('تم حذف المقال');
+  }
+}
+
+postForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const index = parseInt(document.getElementById('postId').value);
+  const p = {
+    id: document.getElementById('poId').value.trim().toLowerCase(),
+    date: document.getElementById('poDate').value,
+    title_ar: document.getElementById('poTitleAr').value.trim(),
+    title_en: document.getElementById('poTitleEn').value.trim(),
+    excerpt_ar: document.getElementById('poExcerptAr').value.trim(),
+    excerpt_en: document.getElementById('poExcerptEn').value.trim(),
+    body_ar: document.getElementById('poBodyAr').value.trim(),
+    body_en: document.getElementById('poBodyEn').value.trim(),
+    image: document.getElementById('poImage').value.trim()
+  };
+  if (index >= 0) {
+    data.posts[index] = p;
+    showToast('تم تحديث المقال');
+  } else {
+    if (data.posts.some(x => x.id === p.id)) { showToast('المعرف مستخدم بالفعل', 'error'); return; }
+    data.posts.push(p);
+    showToast('تم إضافة المقال');
+  }
+  saveData(data);
+  renderPosts();
+  closePostModalFn();
+});
+
+addPostBtn.addEventListener('click', () => openPostModal(-1));
+closePostModal.addEventListener('click', closePostModalFn);
+cancelPost.addEventListener('click', closePostModalFn);
+postModal.addEventListener('click', e => { if (e.target === postModal) closePostModalFn(); });
+
+// Import/Export
+const jsonModal = document.getElementById('jsonModal');
+const jsonTextarea = document.getElementById('jsonTextarea');
+const jsonModalTitle = document.getElementById('jsonModalTitle');
+const closeJsonModal = document.getElementById('closeJsonModal');
+const copyJson = document.getElementById('copyJson');
+const downloadJson = document.getElementById('downloadJson');
+let currentJsonKey = '';
+
+function openJsonModal(key, title) {
+  currentJsonKey = key;
+  jsonModalTitle.textContent = title;
+  const obj = key === 'all' ? data : data[key];
+  jsonTextarea.value = JSON.stringify(obj, null, 2);
+  jsonModal.classList.add('open');
+}
+
+function closeJsonModalFn() {
+  jsonModal.classList.remove('open');
+  currentJsonKey = '';
+}
+
+function downloadJsonFile(obj, filename) {
+  const blob = new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById('exportSite').addEventListener('click', () => {
+  downloadJsonFile(data.site, 'site.json');
+  showToast('تم تحميل site.json');
+});
+document.getElementById('exportProducts').addEventListener('click', () => {
+  downloadJsonFile(data.products, 'products.json');
+  showToast('تم تحميل products.json');
+});
+document.getElementById('exportPosts').addEventListener('click', () => {
+  downloadJsonFile(data.posts, 'posts.json');
+  showToast('تم تحميل posts.json');
+});
+document.getElementById('exportAll').addEventListener('click', () => {
+  // Create a simple ZIP-like download (three files)
+  downloadJsonFile(data, 'gallhom-all.json');
+  showToast('تم تحميل الملف الكامل (gallhom-all.json)');
+});
+
+closeJsonModal.addEventListener('click', closeJsonModalFn);
+jsonModal.addEventListener('click', e => { if (e.target === jsonModal) closeJsonModalFn(); });
+
+copyJson.addEventListener('click', () => {
+  navigator.clipboard.writeText(jsonTextarea.value);
+  showToast('تم النسخ للكليبورد');
+});
+downloadJson.addEventListener('click', () => {
+  const obj = currentJsonKey === 'all' ? data : data[currentJsonKey];
+  downloadJsonFile(obj, currentJsonKey + '.json');
+  showToast('تم التحميل');
+});
+
+// Import from file inputs
+function handleImport(inputEl, key) {
+  inputEl.addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        const parsed = JSON.parse(ev.target.result);
+        data[key] = key === 'site' ? { ...defaultData.site, ...parsed } : parsed;
+        saveData(data);
+        if (key === 'site') renderSite();
+        else if (key === 'products') renderProducts();
+        else if (key === 'posts') renderPosts();
+        showToast('تم استيراد ' + key + '.json');
+      } catch (err) {
+        showToast('خطأ في قراءة الملف: ' + err.message, 'error');
+      }
+      inputEl.value = '';
+    };
+    reader.readAsText(file);
+  });
+}
+handleImport(document.getElementById('importSite'), 'site');
+handleImport(document.getElementById('importProducts'), 'products');
+handleImport(document.getElementById('importPosts'), 'posts');
+
+// Load from content/ folder (fetch)
+document.getElementById('loadFromContent').addEventListener('click', async () => {
+  try {
+    const [siteRes, prodRes, postsRes] = await Promise.all([
+      fetch('content/site.json').then(r => r.ok ? r.json() : null),
+      fetch('content/products.json').then(r => r.ok ? r.json() : null),
+      fetch('content/posts.json').then(r => r.ok ? r.json() : null)
+    ]);
+    if (siteRes) data.site = { ...defaultData.site, ...siteRes };
+    if (prodRes) data.products = prodRes;
+    if (postsRes) data.posts = postsRes;
+    saveData(data);
+    renderSite(); renderProducts(); renderPosts();
+    showToast('تم تحميل البيانات من content/');
+  } catch (err) {
+    showToast('تعذر التحميل من content/: ' + err.message, 'error');
+  }
+});
+
+// ==================== INIT ====================
+function initDashboard() {
+  renderSite();
+  renderProducts();
+  renderPosts();
+}
+
+checkAuth();
+
+</script>
+</body>
+</html>
