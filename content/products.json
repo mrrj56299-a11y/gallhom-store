@@ -1,5 +1,56 @@
 [
   {
+    "id": "checkin-budget",
+    "name_ar": "ميزانية الفحص الشهري — نسخة عرض مجانية",
+    "name_en": "Monthly Check-In Budget — Free Demo Edition",
+    "category_ar": "منتجات رقمية",
+    "category_en": "Digital",
+    "desc_ar": "نسخة عرض مجانية من ميزانية 10 تبويبات (Excel + Google Sheets) لرواتب الشهرين — جربيها بالكامل برقم تجريبي قبل ما تحضري نسختك. تنزيل فوري وبدون أي بيانات أو حساب.",
+    "desc_en": "Free demo edition of the 10-tab budget (Excel + Google Sheets) for biweekly pay — try it fully with sample numbers before making your own. Instant download, no sign-up required.",
+    "price": 0,
+    "featured": true,
+    "image": "img/checkin-budget-demo.jpg",
+    "downloads": [
+      {
+        "file": "Monthly-Check-In-Budget.zip",
+        "label_ar": "تنزيل النسخة المجانية (عربي + إنجليزي)",
+        "label_en": "Download the free demo (Arabic + English)"
+      }
+    ]
+  },
+  {
+    "id": "mizaniya-budget-full",
+    "name_ar": "ميزانيه — النسخة الكاملة (عربي + إنجليزي)",
+    "name_en": "Mizaniya — Full Edition (Arabic + English)",
+    "category_ar": "منتجات رقمية",
+    "category_en": "Digital",
+    "desc_ar": "الميزانية الكاملة بـ 10 تبويبات (إكسل + جوجل شيت) لرواتب الشهرين — تخططين بكل راتب في 5 دقائق، وتديري الفواتير، الدين، والتوفير. نسخة عربية وإنجليزية في ملفين منفصلين. بعد الدفع عن طريق فودافون كاش أو إنستا باي على الرقم 01558855770،abeth send الملف لك عبر الواتساب.",
+    "desc_en": "The full 10-tab budget (Excel + Google Sheets) for biweekly pay — plan every paycheck in 5 minutes, manage bills, debt and savings. Arabic and English editions in separate files. After payment via Vodafone Cash or InstaPay to 01558855770, we’ll send the file to you via WhatsApp.",
+    "price": 250,
+    "featured": true,
+    "image": "img/og-cover.jpg",
+    "downloads": []
+  },
+  {
+    "id": "paycheck-starter-sheet",
+    "name_ar": "ورقة بداية الرواتب — مجانية",
+    "name_en": "Paycheck Starter Sheet — Free",
+    "category_ar": "منتجات رقمية",
+    "category_en": "Digital",
+    "desc_ar": "ورقة PDF من صفحة واحدة تخطط بها راتبك الجاي في 5 دقايق — خطوة البداية قبل الميزانية الكاملة. تنزيل فوري ومجاني تمامًا.",
+    "desc_en": "A free one-page PDF to plan your next paycheck in 5 minutes — the starting step before the full budget. Instant free download.",
+    "price": 0,
+    "featured": true,
+    "image": "img/paycheck-starter-sheet.jpg",
+    "downloads": [
+      {
+        "file": "Paycheck-Starter-Sheet.pdf",
+        "label_ar": "تنزيل الورقة المجانية (إنجليزي)",
+        "label_en": "Download the free sheet (English)"
+      }
+    ]
+  },
+  {
     "id": "gallery-lamp",
     "name_ar": "لمبة جاليريه الجدارية",
     "name_en": "Gallerie Wall Lamp",
