@@ -776,17 +776,23 @@ textarea.input { resize: vertical; min-height: 110px; }
 .pay-step { display: flex; flex-direction: column; gap: 4px; }
 .pay-label { font-size: 0.78rem; color: var(--muted); }
 .num-row { display: flex; align-items: center; gap: 8px; }
-.pay-num, .verify-num {
+.pay-num {
   font-size: 1rem; font-weight: 800; letter-spacing: 0.04em;
   font-variant-numeric: tabular-nums;
 }
 .pay-num { color: var(--accent); }
-.verify-num { color: var(--gold, #f5c87a); }
-.pay-copy { font-size: 0.72rem; padding: 4px 10px; }
 .pay-warn {
   font-size: 0.76rem; line-height: 1.5; color: var(--muted);
   border-top: 1px solid var(--line); padding-top: 10px; margin-top: 2px;
 }
+.pay-panel .js-buy,
+.pay-panel .js-verify { width: 100%; justify-content: center; }
+.pay-panel .js-buy { margin-top: 2px; }
+.btn-danger {
+  background: linear-gradient(135deg, #ef5350, #c62828);
+  color: #fff;
+}
+.btn-danger:hover { box-shadow: 0 6px 18px rgba(239, 83, 80, 0.35); }
 @media (max-width: 640px) {
   .modal-box { grid-template-columns: 1fr; }
   .modal-thumb { min-height: 160px; border-inline-end: none; border-bottom: 1px solid var(--line); }

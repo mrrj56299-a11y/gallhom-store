@@ -52,14 +52,15 @@ const T = {
   'modal.dlNote': { ar: 'نسخة عرض مجانية — عربية + إنجليزية في ملف واحد، التنزيل يبدأ فورًا بدون حساب', en: 'Free demo — Arabic + English editions in one file, download starts immediately, no sign-up' },
   'modal.demoTag': { ar: 'نسخة عرض مجانية', en: 'Free demo edition' },
   'modal.paidTag': { ar: 'النسخة الكاملة — ادفع ونزّل', en: 'Full edition — pay & download' },
-  'modal.orderPay': { ar: 'اطلب — ادفع ونزّل', en: 'Order — pay & download' },
-  'modal.paySection': { ar: 'الطلب في خطوتين', en: 'Order in 2 steps' },
-  'modal.payTo': { ar: '١) ادفع 400 جنيه (فودافون كاش / إنستا باي) على الرقم:', en: '1) Pay EGP 400 (Vodafone Cash / InstaPay) to:' },
+  'modal.orderPay': { ar: 'شراء — ادفع دلوقتي', en: 'Buy — pay now' },
+  'modal.payTitle': { ar: 'خطوات الشراء (سعر 400 جنيه)', en: 'How to buy (EGP 400)' },
+  'modal.payStep1': { ar: '١) افتح تطبيق فودافون كاش أو إنستا باي عندك، وابعت 400 جنيه على الرقم ده:', en: '1) Open your Vodafone Cash / InstaPay app and send EGP 400 to this number:' },
   'modal.copyPay': { ar: 'انسخ رقم الدفع', en: 'Copy payment number' },
-  'modal.verifyOn': { ar: '٢) ابعتلنا إيصال الدفع على واتساب الرقم ده عشان نأكد طلبك:', en: '2) Send us the payment receipt on this WhatsApp number to confirm your order:' },
-  'modal.confirmWhatsApp': { ar: 'أكّد طلبك على واتساب', en: 'Confirm on WhatsApp' },
-  'modal.payNote': { ar: '⚠️ رقمين مختلفين: الأول للدفع بس، والتاني للتحقق والإيصال. متخلطش — الدفع على رقم الدفع، والرسالة على رقم التحقق.', en: '⚠️ Two different numbers: the first is for payment only, the second is for verification & receipt. Payment to the pay number, message to the verify number.' },
-  'modal.receiptNote': { ar: 'نزّل الملفين، وابعتلنا إيصال الدفع على رقم التحقق (الزرار بالأسفل) عشان نأكد طلبك.', en: 'Download both files, then send the payment receipt to the verify number (button below) so we can confirm your order.' },
+  'modal.buyHint': { ar: 'اضغط الزرار الأخضر وانسخ الرقم، وابعت المبلغ من تطبيقك — ده بيشتغل على الموبايل والكمبيوتر.', en: 'Tap the green button to copy the number, then send the amount from your app — works on phone & computer.' },
+  'modal.payStep2': { ar: '٢) بعد ما تدفع، اضغط الزرار الأحمر واحكينا عن طلبك — هنبعتلك الإيصال والمنتجات على واتساب.', en: '2) After paying, tap the red button and tell us about your order — we’ll send the receipt & files on WhatsApp.' },
+  'modal.verifyBtn': { ar: 'تحقق — اكّد طلبك', en: 'Verify — confirm your order' },
+  'modal.payNote': { ar: '⚠️ رقمين مختلفين: 01558855770 للدفع بس، و01070436725 للتحقق والإيصال. متخلطش — الدفع على رقم الدفع، والرسالة على رقم التحقق. الملفات هتوصلك بعد ما نأكد الدفع.', en: '⚠️ Two different numbers: 01558855770 is for payment only, 01070436725 is for verification & receipt. Payment to the pay number, message to the verify number. Files arrive after we confirm payment.' },
+  'modal.receiptNote': { ar: 'الملف مش متوفر للنزول العام — هيتبعتلك على واتساب بعد الدفع والتحقق.', en: 'File is not public — it will be sent to you on WhatsApp after payment & verification.' },
   'modal.ask': { ar: 'اسأل عن المنتج', en: 'Ask about product' },
   'modal.details': { ar: 'تفاصيل المنتج', en: 'Product details' },
   'modal.qty': { ar: 'الكمية', en: 'Quantity' },
@@ -220,13 +221,11 @@ function ensureModal() {
               <button type="button" class="chip pay-copy"></button>
             </div>
           </div>
+          <button type="button" class="btn btn-buy js-buy"></button>
           <div class="pay-step">
             <span class="pay-label pay-label-2"></span>
-            <div class="num-row">
-              <b class="verify-num"></b>
-              <button type="button" class="chip pay-confirm"></button>
-            </div>
           </div>
+          <button type="button" class="btn btn-danger js-verify"></button>
           <p class="pay-warn"></p>
         </div>
         <p class="muted m-order-note"></p>
@@ -290,30 +289,32 @@ function openModal(p) {
       })
       .join('');
     if (isPaid) {
-      // Paid product: show the two-number payment panel (pay number ≠ verify number).
+      // Paid product: buy (green, copies pay number) + verify (red, WhatsApp with name+price).
       note.textContent = t('modal.receiptNote');
       payPanel.style.display = 'block';
-      m.querySelector('.pay-title').textContent = t('modal.paySection');
-      m.querySelector('.pay-label-1').textContent = t('modal.payTo');
+      m.querySelector('.pay-title').textContent = t('modal.payTitle');
+      m.querySelector('.pay-label-1').textContent = t('modal.payStep1');
       m.querySelector('.pay-num').textContent = p.payment.pay_number;
       m.querySelector('.pay-copy').textContent = t('modal.copyPay');
-      m.querySelector('.pay-label-2').textContent = t('modal.verifyOn');
-      m.querySelector('.verify-num').textContent = p.payment.verify_number;
-      m.querySelector('.pay-confirm').textContent = t('modal.confirmWhatsApp');
+      m.querySelector('.pay-label-2').textContent = t('modal.payStep2');
       m.querySelector('.pay-warn').textContent = t('modal.payNote');
-      m.querySelector('.pay-copy').onclick = (e) => {
-        e.stopPropagation();
+      const priceTxt = LANG === 'ar' ? `${p.price} جنيه` : `EGP ${p.price}`;
+      // Green BUY button: copy the payment number (the real send happens in the user's app).
+      m.querySelector('.js-buy').textContent = t('modal.orderPay');
+      m.querySelector('.js-buy').onclick = () => {
         navigator.clipboard?.writeText(p.payment.pay_number).catch(() => {});
-        const b = e.target;
+        const b = m.querySelector('.js-buy');
         const orig = b.textContent;
-        b.textContent = LANG === 'ar' ? 'اتنسخ ✓' : 'Copied ✓';
-        setTimeout(() => (b.textContent = orig), 1500);
+        b.textContent = LANG === 'ar' ? `اتنسخ رقم الدفع ${p.payment.pay_number} — ابعت منه 💚` : `Copied ${p.payment.pay_number} — send from your app 💚`;
+        setTimeout(() => (b.textContent = orig), 2500);
       };
-      m.querySelector('.pay-confirm').onclick = (e) => {
-        e.stopPropagation();
+      // Red VERIFY button: opens WhatsApp to the verify number with product name + price.
+      m.querySelector('.js-verify').textContent = t('modal.verifyBtn');
+      m.querySelector('.js-verify').onclick = () => {
+        const name = localize(p, 'name_ar', 'name_en');
         const msg = LANG === 'ar'
-          ? `مرحبا GALLHOM، دفعت 400 جنيه لمنتج «${localize(p, 'name_ar', 'name_en')}» — مرفق إيصال الدفع، الرجاء التأكيد.`
-          : `Hello GALLHOM, I paid EGP 400 for "${localize(p, 'name_en', 'name_ar')}" — payment receipt attached, please confirm.`;
+          ? `مرحبا GALLHOM 👋\nمنتج: «${name}»\nالسعر: ${priceTxt}\nدفعنا على رقم 01558855770 — مرفق إيصال الدفع، الرجاء التأكيد.`
+          : `Hello GALLHOM 👋\nProduct: "${name}"\nPrice: ${priceTxt}\nWe paid to 01558855770 — receipt attached, please confirm.`;
         const num = String(p.payment.verify_number).replace(/\D/g, '');
         window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       };

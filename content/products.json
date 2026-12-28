@@ -36,18 +36,7 @@
       "verify_number": "01070436725",
       "amount_egp": 400
     },
-    "downloads": [
-      {
-        "file": "Monthly-Check-In-Budget-Full-AR.xlsx",
-        "label_ar": "النسخة العربية (Excel)",
-        "label_en": "Arabic edition (Excel)"
-      },
-      {
-        "file": "Monthly-Check-In-Budget-Full-EN.xlsx",
-        "label_ar": "النسخة الإنجليزية (Excel)",
-        "label_en": "English edition (Excel)"
-      }
-    ]
+    "downloads": []
   },
   {
     "id": "paycheck-starter-sheet",

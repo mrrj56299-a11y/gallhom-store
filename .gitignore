@@ -2,3 +2,6 @@
 
 gh-login.log
 .env*
+
+# paid files — sent manually via WhatsApp, never served publicly
+paid-files/
