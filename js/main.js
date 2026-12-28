@@ -54,10 +54,8 @@ const T = {
   'modal.paidTag': { ar: 'النسخة الكاملة — ادفع ونزّل', en: 'Full edition — pay & download' },
   'modal.orderPay': { ar: 'شراء الآن', en: 'Buy now' },
   'modal.payTitle': { ar: 'خطوات الشراء (400 جنيه)', en: 'How to buy (EGP 400)' },
-  'modal.payStep1': { ar: '١) الشراء: اضغط الزرار بتاع الطريقة اللي هتدفع بيها — هينسخ رقم الدفع، افتح التطبيق وابعت 400 جنيه:', en: '1) Buy: tap the payment method you will use — it copies the payment number, open the app and send EGP 400:' },
-  'modal.buyVf': { ar: 'فودافون كاش', en: 'Vodafone Cash' },
-  'modal.buyIs': { ar: 'إنستا باي', en: 'InstaPay' },
-  'modal.buyCopied': { ar: 'اتنسخ رقم الدفع {NUM} — افتح تطبيق {APP} وابعت 400 جنيه 💚', en: 'Copied {NUM} — open the {APP} app and send EGP 400 💚' },
+  'modal.payStep1': { ar: '١) الشراء: اضغط «شراء الآن» — هينسخ رقم الدفع، افتح فودافون كاش أو إنستا باي وابعت 400 جنيه:', en: '1) Buy: tap “Buy now” — it copies the payment number. Open Vodafone Cash or InstaPay and send EGP 400:' },
+  'modal.buyCopied': { ar: 'اتنسخ رقم الدفع {NUM} — افتح فودافون كاش أو إنستا باي وابعت 400 جنيه 💚', en: 'Copied {NUM} — open Vodafone Cash or InstaPay and send EGP 400 💚' },
   'modal.copyPay': { ar: 'انسخ رقم الدفع', en: 'Copy payment number' },
   'modal.payStep2': { ar: '٢) بعد ما الدفع يكمل، اضغط الزرار الأحمر وأكّد الشراء — هنبعتلك المنتجات على واتساب.', en: '2) Once paid, tap the red button to confirm your purchase — we’ll send the files on WhatsApp.' },
   'modal.verifyBtn': { ar: 'أكد الشراء', en: 'Confirm purchase' },
@@ -229,8 +227,7 @@ function ensureModal() {
             </div>
           </div>
           <div class="buy-row">
-            <button type="button" class="btn btn-buy js-buy-vf"></button>
-            <button type="button" class="btn btn-buy js-buy-is"></button>
+            <button type="button" class="btn btn-buy js-buy"></button>
           </div>
           <div class="pay-step">
             <span class="pay-label pay-label-2"></span>
@@ -300,22 +297,16 @@ function openModal(p) {
     m.querySelector('.pay-label-2').textContent = t('modal.payStep2');
     m.querySelector('.pay-warn').textContent = t('modal.payNote');
     const priceTxt = LANG === 'ar' ? `${p.price} جنيه` : `EGP ${p.price}`;
-    // Two payment-method buttons side by side: each copies the pay number,
-    // then tells the user which app to open to send it.
-    const cop = t('modal.buyCopied');
-    const wire = (sel, appKey) => {
-      const b = m.querySelector(sel);
+    // Single BUY button: copies the payment number, tells the user to open
+    // Vodafone Cash or InstaPay and send the amount.
+    m.querySelector('.js-buy').textContent = t('modal.orderPay');
+    m.querySelector('.js-buy').onclick = () => {
+      const b = m.querySelector('.js-buy');
       const orig = b.textContent;
-      b.onclick = () => {
-        navigator.clipboard?.writeText(p.payment.pay_number).catch(() => {});
-        b.textContent = cop.replace('{NUM}', p.payment.pay_number).replace('{APP}', t(appKey));
-        setTimeout(() => (b.textContent = orig), 3000);
-      };
+      navigator.clipboard?.writeText(p.payment.pay_number).catch(() => {});
+      b.textContent = t('modal.buyCopied').replace('{NUM}', p.payment.pay_number);
+      setTimeout(() => (b.textContent = orig), 3000);
     };
-    m.querySelector('.js-buy-vf').textContent = t('modal.buyVf');
-    wire('.js-buy-vf', 'modal.buyVf');
-    m.querySelector('.js-buy-is').textContent = t('modal.buyIs');
-    wire('.js-buy-is', 'modal.buyIs');
     // Red CONFIRM button: opens WhatsApp to the confirm number with product name + price.
     m.querySelector('.js-verify').textContent = t('modal.verifyBtn');
     m.querySelector('.js-verify').onclick = () => {
