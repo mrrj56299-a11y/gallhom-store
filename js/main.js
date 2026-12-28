@@ -45,7 +45,12 @@ const T = {
   'products.all': { ar: 'الكل', en: 'All' },
   'products.empty': { ar: 'لسه مفيش منتجات في هاد التصنيف — تابعنا', en: 'No products in this category yet — stay tuned' },
   'products.price': { ar: 'السعر', en: 'Price' },
+  'products.free': { ar: 'مجاني', en: 'Free' },
+  'products.digital': { ar: 'منتج رقمي — تنزيل فوري', en: 'Digital — instant download' },
   'modal.order': { ar: 'اطلب دلوقتي', en: 'Order now' },
+  'modal.download': { ar: 'تنزّل دلوقتي', en: 'Download now' },
+  'modal.dlNote': { ar: 'نسخة عرض مجانية — عربية + إنجليزية في ملف واحد، التنزيل يبدأ فورًا بدون حساب', en: 'Free demo — Arabic + English editions in one file, download starts immediately, no sign-up' },
+  'modal.demoTag': { ar: 'نسخة عرض مجانية', en: 'Free demo edition' },
   'modal.ask': { ar: 'اسأل عن المنتج', en: 'Ask about product' },
   'modal.details': { ar: 'تفاصيل المنتج', en: 'Product details' },
   'modal.qty': { ar: 'الكمية', en: 'Quantity' },
@@ -135,20 +140,26 @@ const BOX_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 
 function productCard(p) {
   const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(localize(p, 'name_ar', 'name_en'))}" loading="lazy">` : BOX_SVG;
+  const isDigital = Array.isArray(p.downloads) && p.downloads.length > 0;
+  const price = p.price;
+  const priceHtml = price === 0
+    ? `<span class="price">${t('products.free')}</span>`
+    : `<span class="price" data-price="${price}">${fmtPrice(price)}</span><span class="cur-label">${CUR}</span>`;
+  const badge = isDigital ? `<span class="cat cat-digital">${t('products.digital')}</span>` : '';
   return `
   <article class="card" data-id="${esc(p.id)}">
     <div class="thumb">${img}</div>
     <div class="card-body">
+      ${badge}
       <span class="cat">${esc(localize(p, 'category_ar', 'category_en'))}</span>
       <h3>${esc(localize(p, 'name_ar', 'name_en'))}</h3>
       <p class="desc">${esc(localize(p, 'desc_ar', 'desc_en'))}</p>
-      <div class="price-row">
-        <span class="price" data-price="${p.price}">${fmtPrice(p.price)}</span>
-        <span class="cur-label">${CUR}</span>
-      </div>
+      <div class="price-row">${priceHtml}</div>
       <div class="card-actions">
-        <button class="btn btn-sm js-open" data-id="${esc(p.id)}">${t('modal.ask')}</button>
-        <button class="btn btn-ghost btn-sm js-open" data-id="${esc(p.id)}">${t('modal.details')}</button>
+        ${isDigital
+          ? `<button class="btn btn-sm js-open" data-id="${esc(p.id)}">${t('modal.download')}</button>`
+          : `<button class="btn btn-sm js-open" data-id="${esc(p.id)}">${t('modal.ask')}</button>
+             <button class="btn btn-ghost btn-sm js-open" data-id="${esc(p.id)}">${t('modal.details')}</button>`}
       </div>
     </div>
   </article>`;
@@ -175,6 +186,7 @@ function ensureModal() {
       <div class="modal-thumb"></div>
       <div class="modal-info">
         <span class="cat"></span>
+        <span class="cat cat-demo m-demo" style="display:none"></span>
         <h3 class="m-name"></h3>
         <p class="m-desc muted"></p>
         <div class="price-row"><span class="price m-price"></span><span class="cur-label"></span></div>
@@ -213,19 +225,53 @@ function openModal(p) {
   m.querySelector('.cat').textContent = localize(p, 'category_ar', 'category_en');
   m.querySelector('.m-name').textContent = localize(p, 'name_ar', 'name_en');
   m.querySelector('.m-desc').textContent = localize(p, 'desc_ar', 'desc_en');
-  m.querySelector('.m-price').textContent = fmtPrice(p.price);
-  m.querySelector('.m-price').nextElementSibling.textContent = CUR;
-  m.querySelector('.js-ask').textContent = t('modal.ask');
-  m.querySelector('.js-ask').onclick = () => {
-    const qty = m.querySelector('.q-input').value || 1;
-    const msg = LANG === 'ar'
-      ? `مرحبا GALLHOM، مهتم بالمنتج «${localize(p, 'name_ar', 'name_en')}» (الكمية: ${qty}). عندي استفسار.`
-      : `Hello GALLHOM, I am interested in "${localize(p, 'name_en', 'name_ar')}" (qty: ${qty}). I have a question.`;
-    closeModal();
-    openWhatsApp(msg);
-  };
-  m.querySelector('.m-order').textContent = t('modal.order');
-  m.querySelector('.m-order-note').textContent = t('modal.orderSoon');
+  const isDigital = Array.isArray(p.downloads) && p.downloads.length > 0;
+  const demoTag = m.querySelector('.m-demo');
+  if (demoTag) {
+    demoTag.textContent = t('modal.demoTag');
+    demoTag.style.display = isDigital ? '' : 'none';
+  }
+  const priceEl = m.querySelector('.m-price');
+  const curEl = priceEl.nextElementSibling;
+  if (p.price === 0) {
+    priceEl.textContent = t('products.free');
+    if (curEl) curEl.textContent = '';
+  } else {
+    priceEl.textContent = fmtPrice(p.price);
+    if (curEl) curEl.textContent = CUR;
+  }
+  const actions = m.querySelector('.modal-info .card-actions');
+  const qtyWrap = m.querySelector('.m-qty');
+  const note = m.querySelector('.m-order-note');
+  if (isDigital) {
+    // Digital product: hide quantity, one download button per file.
+    // The original files stay on the server — each click serves a fresh copy.
+    qtyWrap.style.display = 'none';
+    note.textContent = t('modal.dlNote');
+    actions.innerHTML = p.downloads
+      .map((d, i) => {
+        const label = i === 0 ? t('modal.download') : localize(d, 'label_ar', 'label_en');
+        const cls = i === 0 ? 'btn' : 'btn btn-ghost';
+        return `<a class="${cls}" href="downloads/${esc(d.file)}" download="${esc(d.file)}">${esc(label)}</a>`;
+      })
+      .join('');
+  } else {
+    qtyWrap.style.display = '';
+    note.textContent = t('modal.orderSoon');
+    actions.innerHTML =
+      '<button class="btn js-ask"></button><button class="btn btn-ghost m-order" disabled></button>';
+    const ask = m.querySelector('.js-ask');
+    ask.textContent = t('modal.ask');
+    ask.onclick = () => {
+      const qty = m.querySelector('.q-input').value || 1;
+      const msg = LANG === 'ar'
+        ? `مرحبا GALLHOM، مهتم بالمنتج «${localize(p, 'name_ar', 'name_en')}» (الكمية: ${qty}). عندي استفسار.`
+        : `Hello GALLHOM, I am interested in "${localize(p, 'name_en', 'name_ar')}" (qty: ${qty}). I have a question.`;
+      closeModal();
+      openWhatsApp(msg);
+    };
+    m.querySelector('.m-order').textContent = t('modal.order');
+  }
   renderPricesIn(m);
 }
 function closeModal() {
@@ -250,7 +296,11 @@ function applyI18n() {
     const v = t(el.dataset.i18n);
     if (v) el.textContent = v;
   });
-  $$('.js-open').forEach((b) => (b.textContent = b.classList.contains('btn-ghost') ? t('modal.details') : t('modal.ask')));
+  $$('.js-open').forEach((b) => {
+    const p = PRODUCTS.find((x) => String(x.id) === String(b.dataset.id));
+    const isDl = p && Array.isArray(p.downloads) && p.downloads.length > 0;
+    b.textContent = isDl ? t('modal.download') : b.classList.contains('btn-ghost') ? t('modal.details') : t('modal.ask');
+  });
 }
 
 function renderNavActive() {

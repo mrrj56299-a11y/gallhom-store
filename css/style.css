@@ -384,6 +384,22 @@ section { padding: 84px 0; }
 .price { color: var(--accent); font-size: 1.35rem; font-weight: 800; font-family: var(--font-body); }
 .cur-label { color: var(--muted); font-size: 0.8rem; }
 .card-actions { margin-top: 14px; display: flex; gap: 8px; }
+/* digital products: badge + full-width download links in the modal */
+.cat-digital {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+  font-weight: 600;
+}
+.cat-demo {
+  margin-inline-start: 6px;
+  background: transparent;
+  color: var(--accent);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+.modal-info .card-actions { flex-direction: column; }
+.modal-info .card-actions a.btn,
+.modal-info .card-actions .btn { width: 100%; justify-content: center; }
 .empty-state {
   grid-column: 1 / -1;
   text-align: center;

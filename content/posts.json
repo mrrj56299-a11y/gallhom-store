@@ -1,5 +1,27 @@
 [
   {
+    "id": "biweekly-paycheck-budget",
+    "date": "2026-12-27",
+    "title_ar": "ميزانية براتب شهرين: خطة كل راتب في 5 دقايق",
+    "title_en": "Budgeting on Biweekly Pay: Plan Every Check in 5 Minutes",
+    "excerpt_ar": "الناس اللي راتبها كل شهرين بتلاقي الشهر بينقسي على نصين — وهنا بيتلخبط حساب «الربع سنة» اللي فيه 3 رواتب. الحل بسيط: خطّة صغيرة لكل راتب قبل ما يوصل.",
+    "excerpt_en": "People paid every two weeks find the month split into two paychecks — and the three-paycheck quarter is where the math gets messy. The fix is simple: a small plan for each check before it lands.",
+    "body_ar": "## المشكلة مش عندك، هي في الحساب\nالشهر بيبدأ براتب نصه في أول يوم والنصف التاني بعد 14 يوم. ومعظم الميزانيات الشهرية التقليدية بتفترض راتب واحد في أول الشهر، فتلاقي فلوسك «تخلص» في نص الدورة.\n\n### الخطة: 5 دقايق لكل راتب\nقبل ما الراتب يوصل، حطيه في 3 صناديق: فواتيل ثابتة، مصاريف متوقعة، ومايتفضلش على الإطلاق. لما تبقى فلوس — عندك قرار واضح: ادخار، سداد ديون، أو حاجة تانية. مفيش «هيبقى عندنا بعد كده».\n\n## الشهر اللي فيه 3 رواتب\nكل 3 شهور هتلاقي دورة فيها 3 رواتب بدل 2. أغلب الناس بتستهلك الفرق على شكل «مصاريف إضافية» من غير ما تحس. الميزانية الجاية عندنا (نسخة عرض مجانية من متجري) بتحطلك «علامة» على الشهر ده تلقائيًا، ففرق الـ راتب التالت يروح ادخار أو سداد ديون من أول يوم.\n\n### جرّبها مجانًا\nحطي «ميزانية الفحص الشهري — نسخة عرض مجانية» في صفحة منتجاتنا: ملف من 10 تبويبات (Excel أو Google Sheets مجاني)، محشو بأرقام أمثلة، تنزّله فورًا من غير حساب ولا اشتراك.",
+    "body_en": "## The problem isn't you, it's the math\nOn biweekly pay, the month arrives in two halves. Most monthly budgets assume one paycheck on day one — which is why money runs out mid-cycle.\n\n### The fix: 5 minutes per paycheck\nBefore each check lands, sort it into three buckets: fixed bills, expected spending, and whatever is left. Leftover money gets a decision: savings, debt, or something else. No more \"we will see later.\"\n\n## The three-paycheck month\nEvery third cycle has three paychecks instead of two. Most people spend the extra one invisibly. The demo budget in our store flags that month automatically, so the surplus goes to savings or debt on day one.\n\n### Try it free\nGrab the \"Monthly Check-In Budget — Free Demo Edition\" from our products page: a 10-tab workbook (Excel or free Google Sheets), pre-filled with sample numbers. Instant download — no account, no subscription.",
+    "image": ""
+  },
+  {
+    "id": "money-checkin-habit",
+    "date": "2026-12-20",
+    "title_ar": "الفحص المالي الشهري: 3 أسئلة بتخلي الميزانية حية",
+    "title_en": "The Monthly Money Check-In: 3 Questions That Keep a Budget Alive",
+    "excerpt_ar": "الميزانية بتتخبط لما تبقى «تقرير» بتقريه مرة واحدة في السنة. السر مش في عدد التبويبات — في عادة صغيرة كل شهر: 3 أسئلة، 5 دقايق.",
+    "excerpt_en": "A budget dies when it becomes a report you read once a year. The secret isn't the number of tabs — it's a small monthly habit: three questions, five minutes.",
+    "body_ar": "## ليه الميزانيات بتكسل؟\nمش عشان الناس غلطانة في الأرقام — عشان الميزانية مش «عادة». أي أداة من غير عادة بتتخبي في أول درج بعد شهر.\n\n### عادة الفحص الشهري\nفي أول يوم من كل شهر، 3 أسئلة بس:\n\n**1) كم صرفت؟** رقم واحد من لوحة التحكم.\n**2) كم ادّخرت؟** نسبة الادخار بتقولك «الش ده شغّال ولا لأ» في ثانية.\n**3) إيه حاجة واحدة هتتغير الشهر الجاي؟** حاجة صغيرة وواضحة، مش «هكون أكتر تنظيمًا».\n\nاللي بيبقى في صفحة «الفحص» في الميزانية اللي بندرها: كل إجابة بتزوّد «سير» — سلسلة أشهر من غير انقطاع. الميزة مش في الأرقام، في إنك بتلاحظ إنك لسه فاهم على وشك فلوسك.\n\n### جرّبها في نسخة العرض المجانية\nقالب «ميزانية الفحص الشهري» في متجري فيه صفحة الفحص جاهزة، مع قالب إيميل شهري مجاني بتبعته على نفسك في أول الشهر. تنزيل فوري من صفحة المنتجات، من غير حساب.",
+    "body_en": "## Why budgets fail\nIt's not bad math — it's that a budget is not a habit. Any tool without a habit hides in a drawer within a month.\n\n### The monthly check-in habit\nOn the first day of the month, just three questions:\n\n**1) How much did I spend?** One number from the dashboard.\n**2) How much did I save?** The savings rate tells you in a second whether the month is healthy.\n**3) One thing that changes next month.** Small and specific, not \"I will be more organized.\"\n\nIn the budget template we share, each answer adds to a streak — a chain of unbroken months. The point isn't the numbers; it's noticing that you still know where your money is going.\n\n### Try it in the free demo\nThe \"Monthly Check-In Budget\" template in our store includes a ready check-in page and a free monthly reminder email you can send yourself on the first of the month. Instant download from the products page — no account needed.",
+    "image": ""
+  },
+  {
     "id": "why-emerald",
     "date": "2026-12-01",
     "title_ar": "ليش الزمرد؟ قصة اختيار لونا",

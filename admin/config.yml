@@ -46,6 +46,14 @@ collections:
           - { label: "Price (EGP)", name: "price", type: "number", required: true }
           - { label: "Featured on home?", name: "featured", type: "boolean", default: false }
           - { label: "Image URL", name: "image", type: "string", required: false }
+          - {
+              label: "Digital downloads (JSON array — leave empty for physical products)",
+              name: "downloads",
+              type: "json",
+              required: false,
+              default: "[]",
+              hint: "Example: [{\"file\": \"Monthly-Check-In-Budget.zip\", \"label_ar\": \"تنزيل\", \"label_en\": \"Download\"}]. Files must live in /downloads on the site. Set price to 0 for free digital products."
+            }
 
   # --- Blog posts ---
   - name: "posts"
