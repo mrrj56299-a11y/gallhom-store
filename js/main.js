@@ -150,11 +150,12 @@ const BOX_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function productCard(p) {
   const img = p.image ? `<img src="${esc(p.image)}" alt="${esc(localize(p, 'name_ar', 'name_en'))}" loading="lazy">` : BOX_SVG;
   const isDigital = Array.isArray(p.downloads) && p.downloads.length > 0;
+  const isPaid = !!p.payment;
   const price = p.price;
   const priceHtml = price === 0
     ? `<span class="price">${t('products.free')}</span>`
     : `<span class="price" data-price="${price}">${fmtPrice(price)}</span><span class="cur-label">${CUR}</span>`;
-  const badge = isDigital ? `<span class="cat cat-digital">${t('products.digital')}</span>` : '';
+  const badge = isDigital || isPaid ? `<span class="cat cat-digital">${t('products.digital')}</span>` : '';
   return `
   <article class="card" data-id="${esc(p.id)}">
     <div class="thumb">${img}</div>
@@ -165,10 +166,12 @@ function productCard(p) {
       <p class="desc">${esc(localize(p, 'desc_ar', 'desc_en'))}</p>
       <div class="price-row">${priceHtml}</div>
       <div class="card-actions">
-        ${isDigital
-          ? `<button class="btn btn-sm js-open" data-id="${esc(p.id)}">${t('modal.download')}</button>`
-          : `<button class="btn btn-sm js-open" data-id="${esc(p.id)}">${t('modal.ask')}</button>
-             <button class="btn btn-ghost btn-sm js-open" data-id="${esc(p.id)}">${t('modal.details')}</button>`}
+        ${isPaid
+          ? `<button class="btn btn-sm js-open" data-id="${esc(p.id)}">${t('modal.orderPay')}</button>`
+          : isDigital
+            ? `<button class="btn btn-sm js-open" data-id="${esc(p.id)}">${t('modal.download')}</button>`
+            : `<button class="btn btn-sm js-open" data-id="${esc(p.id)}">${t('modal.ask')}</button>
+               <button class="btn btn-ghost btn-sm js-open" data-id="${esc(p.id)}">${t('modal.details')}</button>`}
       </div>
     </div>
   </article>`;
@@ -275,54 +278,53 @@ function openModal(p) {
   const qtyWrap = m.querySelector('.m-qty');
   const note = m.querySelector('.m-order-note');
   const payPanel = m.querySelector('.pay-panel');
-  if (isDigital) {
-    // Digital product: hide quantity, one download button per file.
+  if (isPaid) {
+    // Paid digital product: files are NOT public — buy panel with green BUY + red CONFIRM.
+    qtyWrap.style.display = 'none';
+    actions.innerHTML = '';
+    note.textContent = t('modal.receiptNote');
+    payPanel.style.display = 'block';
+    m.querySelector('.pay-title').textContent = t('modal.payTitle');
+    m.querySelector('.pay-label-1').textContent = t('modal.payStep1');
+    m.querySelector('.pay-num').textContent = p.payment.pay_number;
+    m.querySelector('.pay-copy').textContent = t('modal.copyPay');
+    m.querySelector('.pay-label-2').textContent = t('modal.payStep2');
+    m.querySelector('.pay-warn').textContent = t('modal.payNote');
+    const priceTxt = LANG === 'ar' ? `${p.price} جنيه` : `EGP ${p.price}`;
+    // Green BUY button: copies the payment number + tells the user to open their wallet app.
+    m.querySelector('.js-buy').textContent = t('modal.orderPay');
+    m.querySelector('.js-buy').onclick = () => {
+      navigator.clipboard?.writeText(p.payment.pay_number).catch(() => {});
+      const b = m.querySelector('.js-buy');
+      const orig = b.textContent;
+      b.textContent = LANG === 'ar'
+        ? `اتنسخ رقم الدفع ${p.payment.pay_number} — افتح تطبيق فودافون كاش / إنستا باي وابعت ${p.price} جنيه 💚`
+        : `Copied ${p.payment.pay_number} — open your Vodafone Cash / InstaPay app and send EGP ${p.price} 💚`;
+      setTimeout(() => (b.textContent = orig), 3000);
+    };
+    // Red CONFIRM button: opens WhatsApp to the confirm number with product name + price.
+    m.querySelector('.js-verify').textContent = t('modal.verifyBtn');
+    m.querySelector('.js-verify').onclick = () => {
+      const name = localize(p, 'name_ar', 'name_en');
+      const msg = LANG === 'ar'
+        ? `مرحبا GALLHOM 👋\nمنتج: «${name}»\nالسعر: ${priceTxt}\nدفعنا على رقم 01558855770 — مرفق إيصال الدفع، الرجاء التأكيد.`
+        : `Hello GALLHOM 👋\nProduct: "${name}"\nPrice: ${priceTxt}\nWe paid to 01558855770 — receipt attached, please confirm.`;
+      const num = String(p.payment.verify_number).replace(/\D/g, '');
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    };
+  } else if (isDigital) {
+    // Free digital product: hide quantity, one download button per file.
     // The original files stay on the server — each click serves a fresh copy.
     qtyWrap.style.display = 'none';
+    note.textContent = t('modal.dlNote');
+    payPanel.style.display = 'none';
     actions.innerHTML = p.downloads
       .map((d, i) => {
-        const paidLabel = localize(d, 'label_ar', 'label_en');
-        const label = isPaid ? paidLabel : (i === 0 ? t('modal.download') : paidLabel);
+        const label = i === 0 ? t('modal.download') : localize(d, 'label_ar', 'label_en');
         const cls = i === 0 ? 'btn' : 'btn btn-ghost';
         return `<a class="${cls}" href="downloads/${esc(d.file)}" download="${esc(d.file)}">${esc(label)}</a>`;
       })
       .join('');
-    if (isPaid) {
-      // Paid product: buy (green, copies pay number) + verify (red, WhatsApp with name+price).
-      note.textContent = t('modal.receiptNote');
-      payPanel.style.display = 'block';
-      m.querySelector('.pay-title').textContent = t('modal.payTitle');
-      m.querySelector('.pay-label-1').textContent = t('modal.payStep1');
-      m.querySelector('.pay-num').textContent = p.payment.pay_number;
-      m.querySelector('.pay-copy').textContent = t('modal.copyPay');
-      m.querySelector('.pay-label-2').textContent = t('modal.payStep2');
-      m.querySelector('.pay-warn').textContent = t('modal.payNote');
-      const priceTxt = LANG === 'ar' ? `${p.price} جنيه` : `EGP ${p.price}`;
-      // Green BUY button: copies the payment number + tells the user to open their wallet app.
-      m.querySelector('.js-buy').textContent = t('modal.orderPay');
-      m.querySelector('.js-buy').onclick = () => {
-        navigator.clipboard?.writeText(p.payment.pay_number).catch(() => {});
-        const b = m.querySelector('.js-buy');
-        const orig = b.textContent;
-        b.textContent = LANG === 'ar'
-          ? `اتنسخ رقم الدفع ${p.payment.pay_number} — افتح تطبيق فودافون كاش / إنستا باي وابعت ${p.price} جنيه 💚`
-          : `Copied ${p.payment.pay_number} — open your Vodafone Cash / InstaPay app and send EGP ${p.price} 💚`;
-        setTimeout(() => (b.textContent = orig), 3000);
-      };
-      // Red CONFIRM button: opens WhatsApp to the confirm number with product name + price.
-      m.querySelector('.js-verify').textContent = t('modal.verifyBtn');
-      m.querySelector('.js-verify').onclick = () => {
-        const name = localize(p, 'name_ar', 'name_en');
-        const msg = LANG === 'ar'
-          ? `مرحبا GALLHOM 👋\nمنتج: «${name}»\nالسعر: ${priceTxt}\nدفعنا على رقم 01558855770 — مرفق إيصال الدفع، الرجاء التأكيد.`
-          : `Hello GALLHOM 👋\nProduct: "${name}"\nPrice: ${priceTxt}\nWe paid to 01558855770 — receipt attached, please confirm.`;
-        const num = String(p.payment.verify_number).replace(/\D/g, '');
-        window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-      };
-    } else {
-      note.textContent = t('modal.dlNote');
-      payPanel.style.display = 'none';
-    }
   } else {
     qtyWrap.style.display = '';
     note.textContent = t('modal.orderSoon');
