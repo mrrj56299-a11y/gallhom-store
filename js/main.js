@@ -51,6 +51,15 @@ const T = {
   'modal.download': { ar: 'تنزّل دلوقتي', en: 'Download now' },
   'modal.dlNote': { ar: 'نسخة عرض مجانية — عربية + إنجليزية في ملف واحد، التنزيل يبدأ فورًا بدون حساب', en: 'Free demo — Arabic + English editions in one file, download starts immediately, no sign-up' },
   'modal.demoTag': { ar: 'نسخة عرض مجانية', en: 'Free demo edition' },
+  'modal.paidTag': { ar: 'النسخة الكاملة — ادفع ونزّل', en: 'Full edition — pay & download' },
+  'modal.orderPay': { ar: 'اطلب — ادفع ونزّل', en: 'Order — pay & download' },
+  'modal.paySection': { ar: 'الطلب في خطوتين', en: 'Order in 2 steps' },
+  'modal.payTo': { ar: '١) ادفع 400 جنيه (فودافون كاش / إنستا باي) على الرقم:', en: '1) Pay EGP 400 (Vodafone Cash / InstaPay) to:' },
+  'modal.copyPay': { ar: 'انسخ رقم الدفع', en: 'Copy payment number' },
+  'modal.verifyOn': { ar: '٢) ابعتلنا إيصال الدفع على واتساب الرقم ده عشان نأكد طلبك:', en: '2) Send us the payment receipt on this WhatsApp number to confirm your order:' },
+  'modal.confirmWhatsApp': { ar: 'أكّد طلبك على واتساب', en: 'Confirm on WhatsApp' },
+  'modal.payNote': { ar: '⚠️ رقمين مختلفين: الأول للدفع بس، والتاني للتحقق والإيصال. متخلطش — الدفع على رقم الدفع، والرسالة على رقم التحقق.', en: '⚠️ Two different numbers: the first is for payment only, the second is for verification & receipt. Payment to the pay number, message to the verify number.' },
+  'modal.receiptNote': { ar: 'نزّل الملفين، وابعتلنا إيصال الدفع على رقم التحقق (الزرار بالأسفل) عشان نأكد طلبك.', en: 'Download both files, then send the payment receipt to the verify number (button below) so we can confirm your order.' },
   'modal.ask': { ar: 'اسأل عن المنتج', en: 'Ask about product' },
   'modal.details': { ar: 'تفاصيل المنتج', en: 'Product details' },
   'modal.qty': { ar: 'الكمية', en: 'Quantity' },
@@ -202,6 +211,24 @@ function ensureModal() {
           <button class="btn js-ask"></button>
           <button class="btn btn-ghost m-order" disabled></button>
         </div>
+        <div class="pay-panel" style="display:none">
+          <div class="pay-title"></div>
+          <div class="pay-step">
+            <span class="pay-label pay-label-1"></span>
+            <div class="num-row">
+              <b class="pay-num"></b>
+              <button type="button" class="chip pay-copy"></button>
+            </div>
+          </div>
+          <div class="pay-step">
+            <span class="pay-label pay-label-2"></span>
+            <div class="num-row">
+              <b class="verify-num"></b>
+              <button type="button" class="chip pay-confirm"></button>
+            </div>
+          </div>
+          <p class="pay-warn"></p>
+        </div>
         <p class="muted m-order-note"></p>
       </div>
     </div>`;
@@ -226,10 +253,16 @@ function openModal(p) {
   m.querySelector('.m-name').textContent = localize(p, 'name_ar', 'name_en');
   m.querySelector('.m-desc').textContent = localize(p, 'desc_ar', 'desc_en');
   const isDigital = Array.isArray(p.downloads) && p.downloads.length > 0;
+  const isPaid = !!p.payment;
   const demoTag = m.querySelector('.m-demo');
   if (demoTag) {
-    demoTag.textContent = t('modal.demoTag');
-    demoTag.style.display = isDigital ? '' : 'none';
+    if (isPaid) {
+      demoTag.textContent = t('modal.paidTag');
+      demoTag.style.display = '';
+    } else {
+      demoTag.textContent = t('modal.demoTag');
+      demoTag.style.display = isDigital ? '' : 'none';
+    }
   }
   const priceEl = m.querySelector('.m-price');
   const curEl = priceEl.nextElementSibling;
@@ -243,18 +276,51 @@ function openModal(p) {
   const actions = m.querySelector('.modal-info .card-actions');
   const qtyWrap = m.querySelector('.m-qty');
   const note = m.querySelector('.m-order-note');
+  const payPanel = m.querySelector('.pay-panel');
   if (isDigital) {
     // Digital product: hide quantity, one download button per file.
     // The original files stay on the server — each click serves a fresh copy.
     qtyWrap.style.display = 'none';
-    note.textContent = t('modal.dlNote');
     actions.innerHTML = p.downloads
       .map((d, i) => {
-        const label = i === 0 ? t('modal.download') : localize(d, 'label_ar', 'label_en');
+        const paidLabel = localize(d, 'label_ar', 'label_en');
+        const label = isPaid ? paidLabel : (i === 0 ? t('modal.download') : paidLabel);
         const cls = i === 0 ? 'btn' : 'btn btn-ghost';
         return `<a class="${cls}" href="downloads/${esc(d.file)}" download="${esc(d.file)}">${esc(label)}</a>`;
       })
       .join('');
+    if (isPaid) {
+      // Paid product: show the two-number payment panel (pay number ≠ verify number).
+      note.textContent = t('modal.receiptNote');
+      payPanel.style.display = 'block';
+      m.querySelector('.pay-title').textContent = t('modal.paySection');
+      m.querySelector('.pay-label-1').textContent = t('modal.payTo');
+      m.querySelector('.pay-num').textContent = p.payment.pay_number;
+      m.querySelector('.pay-copy').textContent = t('modal.copyPay');
+      m.querySelector('.pay-label-2').textContent = t('modal.verifyOn');
+      m.querySelector('.verify-num').textContent = p.payment.verify_number;
+      m.querySelector('.pay-confirm').textContent = t('modal.confirmWhatsApp');
+      m.querySelector('.pay-warn').textContent = t('modal.payNote');
+      m.querySelector('.pay-copy').onclick = (e) => {
+        e.stopPropagation();
+        navigator.clipboard?.writeText(p.payment.pay_number).catch(() => {});
+        const b = e.target;
+        const orig = b.textContent;
+        b.textContent = LANG === 'ar' ? 'اتنسخ ✓' : 'Copied ✓';
+        setTimeout(() => (b.textContent = orig), 1500);
+      };
+      m.querySelector('.pay-confirm').onclick = (e) => {
+        e.stopPropagation();
+        const msg = LANG === 'ar'
+          ? `مرحبا GALLHOM، دفعت 400 جنيه لمنتج «${localize(p, 'name_ar', 'name_en')}» — مرفق إيصال الدفع، الرجاء التأكيد.`
+          : `Hello GALLHOM, I paid EGP 400 for "${localize(p, 'name_en', 'name_ar')}" — payment receipt attached, please confirm.`;
+        const num = String(p.payment.verify_number).replace(/\D/g, '');
+        window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      };
+    } else {
+      note.textContent = t('modal.dlNote');
+      payPanel.style.display = 'none';
+    }
   } else {
     qtyWrap.style.display = '';
     note.textContent = t('modal.orderSoon');
@@ -299,7 +365,8 @@ function applyI18n() {
   $$('.js-open').forEach((b) => {
     const p = PRODUCTS.find((x) => String(x.id) === String(b.dataset.id));
     const isDl = p && Array.isArray(p.downloads) && p.downloads.length > 0;
-    b.textContent = isDl ? t('modal.download') : b.classList.contains('btn-ghost') ? t('modal.details') : t('modal.ask');
+    const isPaid = p && !!p.payment;
+    b.textContent = isPaid ? t('modal.orderPay') : isDl ? t('modal.download') : b.classList.contains('btn-ghost') ? t('modal.details') : t('modal.ask');
   });
 }
 
