@@ -787,7 +787,8 @@ textarea.input { resize: vertical; min-height: 110px; }
 }
 .buy-row { display: flex; gap: 8px; margin-top: 2px; }
 .buy-row .btn-buy { flex: 1; justify-content: center; padding: 12px 8px; font-size: 0.9rem; }
-.pay-panel .js-verify { width: 100%; justify-content: center; }
+.pay-panel .js-verify,
+.pay-panel .js-apphelp { width: 100%; justify-content: center; }
 .btn-danger {
   background: linear-gradient(135deg, #ef5350, #c62828);
   color: #fff;

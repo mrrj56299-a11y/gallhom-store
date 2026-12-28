@@ -61,6 +61,8 @@ const T = {
   'modal.copyPay': { ar: 'انسخ رقم الدفع', en: 'Copy payment number' },
   'modal.payStep2': { ar: '٢) بعد ما الدفع يكمل، اضغط الزرار الأحمر وأكّد الشراء — هنبعتلك المنتجات على واتساب.', en: '2) Once paid, tap the red button to confirm your purchase — we’ll send the files on WhatsApp.' },
   'modal.verifyBtn': { ar: 'أكد الشراء', en: 'Confirm purchase' },
+  'modal.appHelp': { ar: 'مش عارف تفتح التطبيق؟ كلمنا', en: "Can't open the app? Message us" },
+  'modal.appHelpMsg': { ar: 'عايز اشترى النسخة الكاملة بتاعة الميزانيه بس مش عارف ازاي افتح فودافون كاش', en: 'I want to buy the full edition of the budget but I don’t know how to open Vodafone Cash' },
   'modal.payNote': { ar: '⚠️ رقمين مختلفين: 01558855770 للدفع بس، و01070436725 للتأكيد والإيصال. متخلطش — الدفع على رقم الدفع، والرسالة على رقم التأكيد.', en: '⚠️ Two different numbers: 01558855770 for payment only, 01070436725 for confirmation & receipt. Payment to the pay number, message to the confirm number.' },
   'modal.receiptNote': { ar: 'الملف مش متاح للتنزيل العام — هيتبعتلك على واتساب بعد الدفع والتأكيد.', en: 'File is not publicly available — it will be sent to you on WhatsApp after payment & confirmation.' },
   'modal.ask': { ar: 'اسأل عن المنتج', en: 'Ask about product' },
@@ -234,6 +236,7 @@ function ensureModal() {
             <span class="pay-label pay-label-2"></span>
           </div>
           <button type="button" class="btn btn-danger js-verify"></button>
+          <button type="button" class="btn btn-danger js-apphelp"></button>
           <p class="pay-warn"></p>
         </div>
         <p class="muted m-order-note"></p>
@@ -322,6 +325,12 @@ function openModal(p) {
         : `Hello GALLHOM 👋\nProduct: "${name}"\nPrice: ${priceTxt}\nWe paid to 01558855770 — receipt attached, please confirm.`;
       const num = String(p.payment.verify_number).replace(/\D/g, '');
       window.open(`https://wa.me/${num}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    };
+    // Second red button: help — opens WhatsApp to the same confirm number with a pre-filled question.
+    m.querySelector('.js-apphelp').textContent = t('modal.appHelp');
+    m.querySelector('.js-apphelp').onclick = () => {
+      const num = String(p.payment.verify_number).replace(/\D/g, '');
+      window.open(`https://wa.me/${num}?text=${encodeURIComponent(t('modal.appHelpMsg'))}`, '_blank', 'noopener');
     };
   } else if (isDigital) {
     // Free digital product: hide quantity, one download button per file.
