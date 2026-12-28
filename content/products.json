@@ -24,15 +24,13 @@
     "name_en": "Mizaniya — Full Edition (Arabic + English)",
     "category_ar": "منتجات رقمية",
     "category_en": "Digital",
-    "desc_ar": "الميزانية الكاملة بـ 10 تبويبات (إكسل + جوجل شيت) لرواتب الشهرين — تخططين بكل راتب في 5 دقائق، وتديري الفواتير، الدين، والتوفير. نسخة عربية وإنجليزية في ملفين منفصلين. الدفع 400 جنيه (فودافون كاش أو إنستا باي على الرقم 01558855770)، وابعتلنا إيصال الدفع على الواتساب 01070436725 ونأكد طلبك فورًا.",
-    "desc_en": "The full 10-tab budget (Excel + Google Sheets) for biweekly pay — plan every paycheck in 5 minutes, manage bills, debt and savings. Arabic and English editions in separate files. EGP 400 via Vodafone Cash or InstaPay to 01558855770; send us the payment receipt on WhatsApp 01070436725 and we’ll confirm your order right away.",
+    "desc_ar": "الميزانية الكاملة بـ 10 تبويبات (إكسل + جوجل شيت) لرواتب الشهرين — تخططين بكل راتب في 5 دقائق، وتديري الفواتير، الدين، والتوفير. نسخة عربية وإنجليزية في ملفين منفصلين. الدفع 400 جنيه على الرقم 01558855770، وابعتلنا إيصال الدفع على الواتساب 01070436725 ونأكد طلبك فورًا.",
+    "desc_en": "The full 10-tab budget (Excel + Google Sheets) for biweekly pay — plan every paycheck in 5 minutes, manage bills, debt and savings. Arabic and English editions in separate files. EGP 400 to 01558855770; send us the payment receipt on WhatsApp 01070436725 and we’ll confirm your order right away.",
     "price": 400,
     "featured": true,
     "image": "img/mizaniya-cover.jpg",
     "payment": {
       "pay_number": "01558855770",
-      "pay_methods_ar": "فودافون كاش · إنستا باي",
-      "pay_methods_en": "Vodafone Cash · InstaPay",
       "verify_number": "01070436725",
       "amount_egp": 400
     },

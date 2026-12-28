@@ -54,7 +54,7 @@ const T = {
   'modal.paidTag': { ar: 'النسخة الكاملة — ادفع ونزّل', en: 'Full edition — pay & download' },
   'modal.orderPay': { ar: 'شراء الآن', en: 'Buy now' },
   'modal.payTitle': { ar: 'خطوات الشراء (400 جنيه)', en: 'How to buy (EGP 400)' },
-  'modal.payStep1': { ar: '١) الشراء: اضغط الزرار الأخضر، هينسخ رقم الدفع — افتح تطبيق فودافون كاش أو إنستا باي وابعت المبلغ:', en: '1) Buy: tap the green button — it copies the pay number. Open Vodafone Cash / InstaPay and send the amount:' },
+  'modal.payStep1': { ar: '١) الشراء: اضغط الزرار الأخضر، هينسخ رقم الدفع — ابعت المبلغ على الرقم ده:', en: '1) Buy: tap the green button — it copies the payment number. Send the amount to this number:' },
   'modal.copyPay': { ar: 'انسخ رقم الدفع', en: 'Copy payment number' },
   'modal.payStep2': { ar: '٢) بعد ما الدفع يكمل، اضغط الزرار الأحمر وأكّد الشراء — هنبعتلك المنتجات على واتساب.', en: '2) Once paid, tap the red button to confirm your purchase — we’ll send the files on WhatsApp.' },
   'modal.verifyBtn': { ar: 'أكد الشراء', en: 'Confirm purchase' },
@@ -298,8 +298,8 @@ function openModal(p) {
       const b = m.querySelector('.js-buy');
       const orig = b.textContent;
       b.textContent = LANG === 'ar'
-        ? `اتنسخ رقم الدفع ${p.payment.pay_number} — افتح تطبيق فودافون كاش / إنستا باي وابعت ${p.price} جنيه 💚`
-        : `Copied ${p.payment.pay_number} — open your Vodafone Cash / InstaPay app and send EGP ${p.price} 💚`;
+        ? `اتنسخ رقم الدفع ${p.payment.pay_number} — ابعت ${p.price} جنيه على الرقم ده 💚`
+        : `Copied ${p.payment.pay_number} — send EGP ${p.price} to this number 💚`;
       setTimeout(() => (b.textContent = orig), 3000);
     };
     // Red CONFIRM button: opens WhatsApp to the confirm number with product name + price.
