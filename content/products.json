@@ -1,5 +1,25 @@
 [
   {
+    "id": "nizam-flousak-course",
+    "name_ar": "نظام فلوسك — الكورس الكامل (6 موديولات + تمارين + امتحانات + AI Tutor)",
+    "name_en": "Nizam Flousak — Full Course (6 modules + exercises + exams + AI Tutor)",
+    "category_ar": "كورسات",
+    "category_en": "Courses",
+    "desc_ar": "كورس «نظام فلوسك» كامل: من الفوضى المالية لنظام شغّال لحد ذاته. 6 موديولات بالعربي (خريطة فلوسك، الميزانية، المخبّات، الديون والطوارئ، العادات) + ملف الكورس (5 تبوهات يعمل على الموبايل) + 48 تمرين يدوي بعد كل جزء + كويز بعد كل موديول + امتحانان نهائيان (A و B) + بنك 18 موقف حقيقي + AI Tutor (10 برومبتات تنسخها لأي ذكاء اصطناعي يشرحلك أي جزء صعب بأرقامك إنت). 240 جنيه (فودافون كاش أو إنستا باي على 01558855770) وابعت إيصال الدفع على واتساب 01070436725 وهيوصلك الملف فورًا.",
+    "desc_en": "The full Nizam Flousak course: from money chaos to a system that runs itself. 6 modules in Arabic (money map, budget, sinking funds, debt & emergency fund, habits) + course workbook (5 tabs, works on mobile) + 48 hands-on exercises + a quiz after each module + two final exams (A & B) + a bank of 18 real-life scenarios + AI Tutor (10 prompts you paste into any AI so it explains any hard part with your own numbers). EGP 240 via Vodafone Cash or InstaPay to 01558855770; send your receipt on WhatsApp 01070436725 and the file arrives right away.",
+    "price": 240,
+    "featured": true,
+    "image": "img/course-nizam-full.jpg",
+    "payment": {
+      "pay_number": "01558855770",
+      "pay_methods_ar": "فودافون كاش · إنستا باي",
+      "pay_methods_en": "Vodafone Cash · InstaPay",
+      "verify_number": "01070436725",
+      "amount_egp": 240
+    },
+    "downloads": []
+  },
+  {
     "id": "nizam-flousak-preview",
     "name_ar": "نظام فلوسك — نسخة المعاينة المجانية (موديول 0 و 1)",
     "name_en": "Nizam Flousak — Free Preview (Modules 0 & 1)",
