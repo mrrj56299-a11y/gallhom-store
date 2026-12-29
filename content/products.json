@@ -1,5 +1,24 @@
 [
   {
+    "id": "nizam-flousak-preview",
+    "name_ar": "نظام فلوسك — نسخة المعاينة المجانية (موديول 0 و 1)",
+    "name_en": "Nizam Flousak — Free Preview (Modules 0 & 1)",
+    "category_ar": "كورسات",
+    "category_en": "Courses",
+    "desc_ar": "جرّب الكورس قبل ما تشتريه: موديول 0 (جهّز أدواتك) + موديول 1 كامل (خريطة فلوسك: 4 تمارين تدريبية + التمرين الرئيسي) + كويز موديول 1 + تمرين سيناريو تجريبي + ملف الكورس (5 تبوهات) + برومبتات AI Tutor. تنزيل فوري وبدون أي بيانات — وشوف النظام شغّال على فلوسك إنت قبل ما تدفع.",
+    "desc_en": "Try the course before you buy it: Module 0 (set up your tools) + complete Module 1 (your money map: 4 drills + main exercise) + Module 1 quiz + one trial scenario exercise + the course workbook (5 tabs) + AI Tutor prompts. Instant download, no sign-up — run the system on your own money before you pay.",
+    "price": 0,
+    "featured": true,
+    "image": "img/course-nizam-preview.jpg",
+    "downloads": [
+      {
+        "file": "Nizam-Flousak-Preview.zip",
+        "label_ar": "تنزيل المعاينة المجانية",
+        "label_en": "Download the free preview"
+      }
+    ]
+  },
+  {
     "id": "checkin-budget",
     "name_ar": "ميزانية الفحص الشهري — نسخة عرض مجانية",
     "name_en": "Monthly Check-In Budget — Free Demo Edition",

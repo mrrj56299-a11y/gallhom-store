@@ -5,3 +5,8 @@ gh-login.log
 
 # paid files — sent manually via WhatsApp, never served publicly
 paid-files/
+
+# local agent tooling — never deploy
+.agents/
+.claude/
+skills-lock.json
